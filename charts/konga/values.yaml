@@ -5,7 +5,7 @@
 replicaCount: 1
 
 image:
-  repository: pantsel/konga
+  repository: onematchfox/konga
   tag: latest
   pullPolicy: IfNotPresent
 
@@ -24,6 +24,7 @@ config: {}
 #   ssl_key_path:
 #   ssl_crt_path:
 #   konga_hook_timeout: 60000
+#   konga_jwt_token_expiry:
 #   db_adapter: postgres
 #   db_uri:
 #   db_host: localhost

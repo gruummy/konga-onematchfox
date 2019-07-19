@@ -36,10 +36,10 @@ module.exports = function authenticated(request, response, next) {
    */
   var verify = function verify(error, token) {
     if (!(_.isEmpty(error) && token !== -1)) {
-      return response.json(401, {message: 'Given authorization token is not valid', logout: true});
+      return response.json(401, {message: 'Authorization token is invalid. Error: ' + error.message, logout: true});
     } else {
       // Store user id to request object
-      request.token = token;
+      request.token = token.id.toString();
 
       // We delete the token from query and body to not mess with blueprints
       request.query && delete request.query.token;
