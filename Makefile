@@ -21,7 +21,7 @@ build:
 		.
 
 .PHONY: publish
-publish:
+publish: build
 
 	docker login -u $(DOCKER_USERNAME)
 
