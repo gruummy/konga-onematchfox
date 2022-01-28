@@ -32,7 +32,7 @@ services:
   # Kong database migration
   #######################################
   kong-migration:
-    image: kong:1.5
+    image: kong:2.4
     command: "kong migrations bootstrap"
     networks:
       - kong-net
@@ -49,7 +49,7 @@ services:
   # Kong: The API Gateway
   #######################################
   kong:
-    image: kong:1.5
+    image: kong:2.4
     restart: always
     networks:
       - kong-net
