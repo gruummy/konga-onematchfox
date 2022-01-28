@@ -10,7 +10,7 @@ services:
   # Postgres: The database used by Kong
   #######################################
   kong-database:
-    image: postgres:9.6
+    image: postgres:11.8
     restart: always
     networks:
       - kong-net
@@ -18,6 +18,8 @@ services:
       POSTGRES_USER: kong
       POSTGRES_DB: kong
       POSTGRES_PASSWORD: kong
+    volumes:
+      - "kong_database_data:/var/lib/postgresql/data"
     ports:
       - "5432:5432"
     healthcheck:
@@ -67,3 +69,6 @@ services:
     ports:
       - 8001:8001
       - 8000:8000
+
+volumes:
+  kong_database_data: {}
