@@ -17,11 +17,13 @@
               $uibModalInstance.dismiss()
           }
 
-          $scope.jwt = {
-              key : '',
-              algorithm : 'HS256',
-              rsa_public_key : '',
-              secret : ''
+          $scope.data = {
+              name : '',
+              client_type : 'confidential',
+              client_id : '',
+              client_secret : '',
+              hash_secret : true,
+              redirect_uris: []
           }
 
 

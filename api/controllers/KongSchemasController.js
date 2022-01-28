@@ -46,6 +46,12 @@ module.exports = {
                         type : "string"
                     },
                     {
+                        name : "client_type",
+                        description : "The client type. Must be one of `public` or `confidential`. `public` clients will not be issued with a `client_secret`.",
+                        enum : ["public","confidential"],
+                        default : "confidential"
+                    },
+                    {
                         name : "client_id",
                         description : "You can optionally set your own unique client_id. If missing, the plugin will generate one.",
                         type : "string"
@@ -54,6 +60,12 @@ module.exports = {
                         name : "client_secret",
                         description : "You can optionally set your own unique client_secret. If missing, the plugin will generate one.",
                         type : "string"
+                    },
+                    {
+                        name : "hash_secret",
+                        description : "A boolean flag that indicates whether the client_secret field will be stored in hashed form. If enabled on existing credentials, client secrets are hashed on the fly upon first usage.",
+                        type : "boolean",
+                        default: true
                     },
                     {
                         name : "redirect_uri",
