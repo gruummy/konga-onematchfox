@@ -1,0 +1,25 @@
+LATEST_TAG = $(shell git describe --tags `git rev-list --tags --max-count=1` )
+ifeq ($(VERSION),)
+  VERSION := $(LATEST_TAG)
+endif
+
+MAJOR_VERSION = $(shell echo $(VERSION) | sed 's/\(.*\)\..*\..*/\1/')
+MAJOR_MINOR_VERSION = $(shell echo $(VERSION) | sed 's/\(.*\)\..*/\1/')
+
+ifneq ($(PATCH), )
+  VERSION := $(VERSION).$(PATCH)
+endif
+
+DOCKER_USERNAME ?= onematchfox
+DOCKER_REPOSITORY_URI ?= $(DOCKER_USERNAME)/konga
+
+IMAGE_TAG := $(DOCKER_REPOSITORY_URI):$(VERSION)
+IMAGE_TAG_MAJOR := $(DOCKER_REPOSITORY_URI):$(MAJOR_VERSION)
+IMAGE_TAG_MAJOR_MINOR := $(DOCKER_REPOSITORY_URI):$(MAJOR_MINOR_VERSION)
+IMAGE_TAG_LATEST := $(DOCKER_REPOSITORY_URI):latest
+
+GIT_SHA := $(shell git rev-parse HEAD)
+GIT_DATE ?= $(shell TZ=UTC git show --quiet --date='format-local:%Y-%m-%d %H:%M:%S +0000' --format='%cd')
+
+# for use to add switches to the docker build command, such as --no-cache
+DOCKER_BUILD_ARGS ?=
