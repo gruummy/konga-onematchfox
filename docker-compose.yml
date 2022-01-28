@@ -6,6 +6,15 @@ networks:
 
 services:
 
+  konga: 
+    image: onematchfox/konga
+    build:
+      context: .
+    networks:
+      - kong-net
+    ports:
+      - "1337:1337"
+
   #######################################
   # Postgres: The database used by Kong
   #######################################
