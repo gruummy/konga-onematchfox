@@ -1,3 +1,15 @@
+# WARNING: Use at your own risk! This is not an official/maintained fork of Konga. 
+
+I needed to make some changes to Konga for personal reasons. Given that the
+projects seems to have been abandoned I decided to fork and add the changes I
+require. If my changes happen to work for you then that's great. But, do so at
+your own risk. Changes are being made on an ad-hoc basis, without regard to
+whether or not these could break other users and without any formal process
+(tests - what tests - WOMM? cicd - er, wat?). Unfortunately I don't have the
+time to do this in a _formal_ manner, not to assist much on any issues you may
+have. Oh yeah, and I'm really just hacking away with little to no experience on 
+the toolchain.
+
 ## More than just another GUI to [KONG Admin API](http://getkong.org)    [![Build Status](https://travis-ci.org/pantsel/konga.svg?branch=master)](https://travis-ci.org/pantsel/konga)    [![Gitter chat](https://badges.gitter.im/pantsel-konga/Lobby.png)](https://gitter.im/pantsel-konga/Lobby)
 
 
