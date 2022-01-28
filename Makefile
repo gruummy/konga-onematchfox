@@ -29,3 +29,16 @@ publish: build
 	docker push $(IMAGE_TAG_MAJOR)
 	docker push $(IMAGE_TAG_MAJOR_MINOR)
 	docker push $(IMAGE_TAG_LATEST)
+
+clean:
+
+	docker-compose down --remove-orphans --volumes
+
+	docker system prune --force
+
+	rm -rf .tmp
+	rm -rf node_modules
+	rm -rf kongadata
+	rm -rf assets/bower_components
+
+	
