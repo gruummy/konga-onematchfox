@@ -17,6 +17,7 @@ services:
     ports:
       - "1337:1337"
     environment:
+      KONGA_LOG_LEVEL: debug
       KONGA_SEED_KONG_NODE_DATA_SOURCE_FILE: /etc/conf/konga/kong_node.data
       KONGA_SEED_USER_DATA_SOURCE_FILE: /etc/conf/konga/konga_user.data
       # Use Postgres DB for storage
