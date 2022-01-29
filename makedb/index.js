@@ -3,10 +3,7 @@
  */
 'use strict'
 
-
 module.exports = function (next) {
-
-    if(process.env.NODE_ENV == 'production') return next();
 
     switch (process.env.DB_ADAPTER) {
         case("postgres"):
@@ -23,7 +20,3 @@ module.exports = function (next) {
 
     }
 }
-
-
-
-

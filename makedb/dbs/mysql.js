@@ -26,6 +26,12 @@ function parse(uri) {
 module.exports = {
   run : function (next) {
     console.log("Using MySQL DB Adapter.");
+    
+    if (process.env.NODE_ENV == 'production') {
+      console.log("Won't create DB when `NODE_ENV` is `production`.");
+      return next();
+    }
+
     return this.create(next);
   },
 
