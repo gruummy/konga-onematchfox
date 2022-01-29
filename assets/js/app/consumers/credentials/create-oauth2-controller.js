@@ -29,7 +29,18 @@
 
           function create() {
 
-              console.log("oauth2 credential", $scope.data);
+              // Remove optional elements from data structure so these aren't sent to the admin API
+              var data = $scope.data;
+              if (!data.client_id)
+                delete data.client_id;
+
+              if (!data.client_secret)
+                delete data.client_secret;
+
+              if (!data.hash_secret)
+                delete data.hash_secret;
+              
+              console.log("oauth2 credential", data);
 
               ConsumerService.addCredential($scope.consumer.id,'oauth2',$scope.data).then(function(resp){
                   $log.debug("OAuth2 generated",resp)
