@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.15.2](https://github.com/onematchfox/konga/releases/tag/0.15.1)
+
+### Fixes
+* Strip optional attributes when creating OAuth2 credentials
+
 ## [0.15.1](https://github.com/onematchfox/konga/releases/tag/0.15.1)
 
 * No changes - just republishing `0.15.0` on new tag
