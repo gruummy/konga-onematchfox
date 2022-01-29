@@ -1,14 +1,20 @@
 # WARNING: Use at your own risk! This is not an official/maintained fork of Konga. 
 
 I needed to make some changes to Konga for personal reasons. Given that the
-projects seems to have been abandoned I decided to fork and add the changes I
-require. If my changes happen to work for you then that's great. But, do so at
-your own risk. Changes are being made on an ad-hoc basis, without regard to
-whether or not these could break other users and without any formal process
-(tests - what tests - WOMM? cicd - er, wat?). Unfortunately I don't have the
-time to do this in a _formal_ manner, not to assist much on any issues you may
-have. Oh yeah, and I'm really just hacking away with little to no experience on 
-the toolchain.
+project seems to have been abandoned I decided to fork and add the changes I
+require. If my changes happen to work for you then that's great. But, use at
+your own risk. Changes are being made on an ad-hoc basis, with little regard to
+whether or not these could break other users and without any formal process... 
+- _tests - what tests - WOMM?_
+- _cicd - what's that?_
+- _you're using x feature that broke - I'm probably not even aware it existed_
+
+I don't mean to come across as hostile and I know there are lots of folks out
+there that are hoping someone will take on this project... Unfortuantely I just
+don't have the time to do this in a _formal_ manner, nor to assist much on any
+issues you may have. I'm open to PRs but can't guarantee that I will have the
+time to review them. Oh yeah, and I'm really just hacking away with little to
+no experience on the toolchain - my code is likely to make you cringe!
 
 ## More than just another GUI to [KONG Admin API](http://getkong.org)    [![Build Status](https://travis-ci.org/pantsel/konga.svg?branch=master)](https://travis-ci.org/pantsel/konga)    [![Gitter chat](https://badges.gitter.im/pantsel-konga/Lobby.png)](https://gitter.im/pantsel-konga/Lobby)
 
@@ -63,6 +69,10 @@ If you need to discuss anything Konga related, we have a chatroom on Gitter:
 * Easy database integration (MySQL, postgresSQL, MongoDB).
 
 ## Compatibility
+**From 0.15.0 onwards, parts of Konga are**
+- ONLY compatible with Kong 2.(something?)
+- possibly broken?
+
 **From 0.14.0 onwards, Konga is ONLY compatible with Kong 1.x**
 
 If you're on an older Kong version , use [this](https://github.com/pantsel/konga/tree/legacy) branch 
@@ -288,7 +298,7 @@ greater than 60000, like 120000.
 - [**Kong Admin proxy**](https://github.com/pantsel/kong-admin-proxy)
 - [**Kong Middleman plugin**](https://github.com/pantsel/kong-middleman-plugin)
 
-## Author
+## Original Author
 
 Panagis Tselentis
 
