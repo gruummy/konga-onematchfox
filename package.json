@@ -1,7 +1,7 @@
 {
-  "name": "kongadmin",
-  "version": "0.14.9",
-  "description": "Kong admin GUI",
+  "name": "konga",
+  "version": "0.15.0",
+  "description": "Konga - Kong Admin GUI",
   "keywords": [
     "sails.js",
     "backend",
@@ -69,7 +69,7 @@
   "main": "app.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pantsel/konga.git"
+    "url": "https://github.com/onematchfox/konga.git"
   },
   "author": "Tselentis Panagis",
   "license": "MIT"
