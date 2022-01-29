@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.15.1](https://github.com/onematchfox/konga/releases/tag/0.15.1)
+
+* No changes - just republishing `0.15.0` on new tag
+
 ## [0.15.0](https://github.com/onematchfox/konga/releases/tag/0.15.0)
 
 * Added support for `client_type` and `hash_secret` to OAuth Credentials management
