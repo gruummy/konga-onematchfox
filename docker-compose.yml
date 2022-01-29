@@ -12,11 +12,18 @@ services:
       context: .
     networks:
       - kong-net
+    depends_on:
+      - kong-database
     ports:
       - "1337:1337"
     environment:
       KONGA_SEED_KONG_NODE_DATA_SOURCE_FILE: /etc/conf/konga/kong_node.data
       KONGA_SEED_USER_DATA_SOURCE_FILE: /etc/conf/konga/konga_user.data
+      # Use Postgres DB for storage
+      # DB_ADAPTER: postgres
+      # DB_HOST: kong-database
+      # DB_USER: kong
+      # DB_PASSWORD: kong
     volumes:
       - "./examples:/etc/conf/konga"
 
