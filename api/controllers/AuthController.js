@@ -14,7 +14,7 @@ var AuthController = {
 
     let data = req.allParams();
 
-    // If an admin is already registred, prevent further action
+    // If an admin is already registered, prevent further action
     const count = await sails.models.user.count({ admin: true });
     if (count > 0) {
       return res.view('welcomepage', {
@@ -23,7 +23,7 @@ var AuthController = {
         invalidAttributes: {
           username: [{
             rule: 'required',
-            message: 'An adming user is already registered!'
+            message: 'An admin user is already registered!'
           }]
         },
         old_data: data
@@ -116,7 +116,7 @@ var AuthController = {
           }).exec(function (err, passport) {
           if (err) return res.negotiate(err)
 
-          return res.redirect(process.env.BASE_URL || '')
+          return res.redirect(process.env.BASE_URL || '/')
         })
       })
 
