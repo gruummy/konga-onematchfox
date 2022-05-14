@@ -4,8 +4,8 @@
 
 'use strict'
 
-var pg = require("../../node_modules/sails-postgresql/node_modules/pg");
-var dbConf = require("../../config/connections");
+const { Client } = require('pg')
+var dbConf = require("../../config/datastores");
 var _ = require("lodash");
 var url = require('url');
 
@@ -64,13 +64,13 @@ module.exports = {
     console.log("Using postgres DB Adapter.");
 
     var self     = this;
-    var url      = dbConf.connections.postgres.url;
-    var user     = dbConf.connections.postgres.user;
-    var password = dbConf.connections.postgres.password;
-    var dbName   = dbConf.connections.postgres.database;
-    var dbHost   = dbConf.connections.postgres.host;
-    var dbPort   = dbConf.connections.postgres.port;
-    var ssl      = dbConf.connections.postgres.ssl;
+    var url      = dbConf.datastores.default.url;
+    var user     = dbConf.datastores.default.user;
+    var password = dbConf.datastores.default.password;
+    var dbName   = dbConf.datastores.default.database;
+    var dbHost   = dbConf.datastores.default.host;
+    var dbPort   = dbConf.datastores.default.port;
+    var ssl      = dbConf.datastores.default.ssl;
 
     var opts = url ? parse(url) : {
       user: user,
@@ -82,56 +82,46 @@ module.exports = {
     }
 
     // console.log("Connection Options =>", opts);
-
-    pg.connect(opts, function (err, client, done) {
-      if (err) {
-
-        if(err.code == "3D000")
-        {
-          console.log("Database `" + opts.database + "` does not exist. Creating...");
-          done();
-          return self.create(opts,next);
-
-        }else{
-          console.error("Failed to connect to DB",err);
+    const client = new Client(opts)
+    client.connect()
+      .then(() => {
+        console.log("Connected successfully. Continue...");
+        return next();
+      })
+      .catch(err => {
+        if (err.code !== "3D000") {
+          console.error("Failed to connect to DB", err);
           return next(err);
         }
-      }else{
-        console.log("Database exists. Continue...");
-        return next();
-      }
 
-    });
+        console.log("Database `" + opts.database + "` does not exist. Creating...");
+        return self.create(opts, next);
+      });
   },
 
+  create : function(opts, next) {
 
-  create : function(opts,next) {
+    var defaultDbOpts = _.merge(_.cloneDeep(opts), {
+      database: 'postgres'
+    })
+    const client = new Client(defaultDbOpts)
 
-    // Hook up to postgres db so we can create a new one
-    var defaultDbOpts = _.merge(_.cloneDeep(opts),{
-      database : "postgres"
-    });
-
-    pg.connect(defaultDbOpts, function (err, client, done) {
-      if (err) {
-        console.log(err);
-        done();
-        return next(err);
-      }
-
-      client.query('CREATE DATABASE ' + opts.database, function (err, res) {
-        if (err) {
+    client.connect()
+    .then(() => {
+      client.query('CREATE DATABASE ' + opts.database)
+        .then(() => {
+          console.log("Database `" + opts.database + "` created! Continue...");
+          return next();
+        })
+        .catch(err => {
           console.log("Failed to create `" + opts.database +"`",err);
-          done();
           return next(err);
-
-        }
-
-        console.log("Database `" + opts.database + "` created! Continue...");
-
-        return next();
-
-      });
+        })
+        .then(() => client.end())
+    })
+    .catch(err => {
+      console.error("Failed to connect to DB", err);
+      return next(err);
     });
-  }
+  },
 }

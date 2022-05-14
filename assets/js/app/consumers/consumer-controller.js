@@ -8,8 +8,8 @@
 
   angular.module('frontend.consumers')
     .controller('ConsumerController', [
-      '_', '$scope', '$log', '$state', '_consumer', '$rootScope', 'Semver',
-      function controller(_, $scope, $log, $state, _consumer, $rootScope, Semver) {
+      '_', '$scope', '$state', '_consumer', '$rootScope', 'Semver',
+      function controller(_, $scope, $state, _consumer, $rootScope, Semver) {
 
 
         $scope.consumer = _consumer.data

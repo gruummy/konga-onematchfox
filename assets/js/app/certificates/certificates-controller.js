@@ -8,10 +8,10 @@
 
   angular.module('frontend.certificates')
     .controller('CertificatesController', [
-      '$scope', '$rootScope', '$log', '$state', 'ApiService', '$uibModal', 'DialogService', 'UserService',
-      'MessageService', 'SettingsService', '$http', 'Upload', 'Semver', '$timeout', 'CertificateModel', 'ListConfig',
-      function controller($scope, $rootScope, $log, $state, ApiService, $uibModal, DialogService, UserService,
-                          MessageService, SettingsService, $http, Upload, Semver, $timeout, CertificateModel, ListConfig) {
+      '$scope', '$rootScope', '$log', '$uibModal', 'UserService',
+      'Semver', '$timeout', 'CertificateModel', 'ListConfig',
+      function controller($scope, $rootScope, $log, $uibModal, UserService,
+                          Semver, $timeout, CertificateModel, ListConfig) {
 
 
         CertificateModel.setScope($scope, false, 'items', 'itemCount');
@@ -154,7 +154,7 @@
                   $scope.errorMessage = "The `Certificate` and/or `Key` fields cannot be empty"
                   return false;
                 }
-                
+
                 data.cert = data.cert.trim();
                 data.key = data.key.trim();
 

@@ -11,9 +11,9 @@
 
   angular.module('frontend.core.interceptors')
     .factory('KongaInterceptor', [
-      '$q', '$injector', '$localStorage',
+      '$localStorage',
       function(
-        $q, $injector, $localStorage
+        $localStorage
       ) {
         return {
           /**

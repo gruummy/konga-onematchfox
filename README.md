@@ -48,7 +48,7 @@ If you need to discuss anything Konga related, we have a chatroom on Gitter:
 * Monitor Node and API states using health checks.
 * Email & Slack notifications.
 * Multiple users.
-* Easy database integration (MySQL, postgresSQL, MongoDB).
+* MySQL/PostgreSQL database integration
 
 ## Compatibility
 **From 0.15.0 onwards, parts of Konga are**
@@ -96,44 +96,44 @@ Just copy this to `.env` and make necessary changes to it. Note that this
 ## Environment variables
 These are the general environment variables Konga uses.
 
-| VAR                | DESCRIPTION                                                                                                                | VALUES                                 | DEFAULT                                      |
-|--------------------|----------------------------------------------------------------------------------------------------------------------------|----------------------------------------|----------------------------------------------|
-| HOST               | The IP address that will be bind by Konga's server                                                                               | -                                      | '0.0.0.0'                                         |
-| PORT               | The port that will be used by Konga's server                                                                               | -                                      | 1337                                         |
-| NODE_ENV           | The environment                                                                                                            | `production`,`development`             | `development`                                |
-| SSL_KEY_PATH       | If you want to use SSL, this will be the absolute path to the .key file. Both `SSL_KEY_PATH` & `SSL_CRT_PATH` must be set. | -                                      | null                                         |
-| SSL_CRT_PATH       | If you want to use SSL, this will be the absolute path to the .crt file. Both `SSL_KEY_PATH` & `SSL_CRT_PATH` must be set. | -                                      | null                                         |
-| KONGA_HOOK_TIMEOUT | The time in ms that Konga will wait for startup tasks to finish before exiting the process.                                | -                                      | 60000                                        |
-| DB_ADAPTER         | The database that Konga will use. If not set, the localDisk db will be used.              | `mongo`,`mysql`,`postgres`     | -                                            |
-| DB_URI             | The full db connection string. Depends on `DB_ADAPTER`. If this is set, no other DB related var is needed.                 | -                                      | -                                            |
-| DB_HOST            | If `DB_URI` is not specified, this is the database host. Depends on `DB_ADAPTER`.                                          | -                                      | localhost                                    |
-| DB_PORT            | If `DB_URI` is not specified, this is the database port.  Depends on `DB_ADAPTER`.                                         | -                                      | DB default.                                  |
-| DB_USER            | If `DB_URI` is not specified, this is the database user. Depends on `DB_ADAPTER`.                                          | -                                      | -                                            |
-| DB_PASSWORD        | If `DB_URI` is not specified, this is the database user's password. Depends on `DB_ADAPTER`.                               | -                                      | -                                            |
-| DB_DATABASE        | If `DB_URI` is not specified, this is the name of Konga's db.  Depends on `DB_ADAPTER`.                                    | -                                      | `konga_database`                             |
-| DB_PG_SCHEMA       | If using postgres as a database, this is the schema that will be used.                                                     | -                                      | `public`                                     |
-| KONGA_LOG_LEVEL    | The logging level                                                                                                          | `silly`,`debug`,`info`,`warn`,`error`  | `debug` on dev environment & `warn` on prod. |
-| TOKEN_SECRET       | The secret that will be used to sign JWT tokens issued by Konga | - | - |
-| NO_AUTH            | Run Konga without Authentication                                                                                           | true/false                             | -                                         |
-| BASE_URL           | Define a base URL or relative path that Konga will be loaded from. Ex: www.example.com/konga                               | <string>                                     | -                                         |
-| KONGA_SEED_USER_DATA_SOURCE_FILE           | Seed default users on first run. [Docs](./docs/SEED_DEFAULT_DATA.md).                               | <string>                                     | -                                         |
-| KONGA_SEED_KONG_NODE_DATA_SOURCE_FILE      | Seed default Kong Admin API connections on first run [Docs](./docs/SEED_DEFAULT_DATA.md)                               | <string>                                     | -                                         |
+| VAR                                   | DESCRIPTION                                                                                                                | VALUES                                | DEFAULT                                      |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | -------------------------------------------- |
+| KONGA_BASE_URL                        | Base URL used to access the application.                                                                                   | https://konga.example.com             |
+| HOST                                  | The IP address that will be bind by Konga's server                                                                         | -                                     | '0.0.0.0'                                    |
+| PORT                                  | The port that will be used by Konga's server                                                                               | -                                     | 1337                                         |
+| NODE_ENV                              | The environment                                                                                                            | `production`,`development`            | `development`                                |
+| SSL_KEY_PATH                          | If you want to use SSL, this will be the absolute path to the .key file. Both `SSL_KEY_PATH` & `SSL_CRT_PATH` must be set. | -                                     | null                                         |
+| SSL_CRT_PATH                          | If you want to use SSL, this will be the absolute path to the .crt file. Both `SSL_KEY_PATH` & `SSL_CRT_PATH` must be set. | -                                     | null                                         |
+| KONGA_HOOK_TIMEOUT                    | The time in ms that Konga will wait for startup tasks to finish before exiting the process.                                | -                                     | 60000                                        |
+| DB_ADAPTER                            | The database that Konga will use. If not set, the localDisk db will be used.                                               | `postgres`                            | -                                            |
+| DB_HOST                               | If `DB_URI` is not specified, this is the database host. Depends on `DB_ADAPTER`.                                          | -                                     | localhost                                    |
+| DB_PORT                               | If `DB_URI` is not specified, this is the database port.  Depends on `DB_ADAPTER`.                                         | -                                     | DB default.                                  |
+| DB_USER                               | If `DB_URI` is not specified, this is the database user. Depends on `DB_ADAPTER`.                                          | -                                     | -                                            |
+| DB_PASSWORD                           | If `DB_URI` is not specified, this is the database user's password. Depends on `DB_ADAPTER`.                               | -                                     | -                                            |
+| DB_DATABASE                           | If `DB_URI` is not specified, this is the name of Konga's db.  Depends on `DB_ADAPTER`.                                    | -                                     | `konga_database`                             |
+| DB_PG_SCHEMA                          | If using postgres as a database, this is the schema that will be used.                                                     | -                                     | `public`                                     |
+| KONGA_LOG_LEVEL                       | The logging level                                                                                                          | `silly`,`debug`,`info`,`warn`,`error` | `debug` on dev environment & `warn` on prod. |
+| TOKEN_SECRET                          | The secret that will be used to sign JWT tokens issued by Konga                                                            | -                                     | -                                            |
+| NO_AUTH                               | Run Konga without Authentication                                                                                           | true/false                            | -                                            |
+| BASE_URL                              | Define a base URL or relative path that Konga will be loaded from. Ex: www.example.com/konga                               | <string>                              | -                                            |
+| KONGA_SEED_USER_DATA_SOURCE_FILE      | Seed default users on first run. [Docs](./docs/SEED_DEFAULT_DATA.md).                                                      | <string>                              | -                                            |
+| KONGA_SEED_KONG_NODE_DATA_SOURCE_FILE | Seed default Kong Admin API connections on first run [Docs](./docs/SEED_DEFAULT_DATA.md)                                   | <string>                              | -                                            |
 
 
 ### Databases Integration
 
 Konga is bundled with It's own persistence mechanism for storing users and configuration.
 
-A local persistent object store is used by default, which works great as a bundled, starter database (with the strict caveat that it is for non-production use only).
+A local persistent object store is used by default, which works great as a
+bundled, starter database (with the strict caveat that it is for non-production
+use only).
 
-The application also supports some of the most popular databases out of the box:
+The application also supports the following databases out of the box:
 
 1. MySQL
-2. MongoDB
-3. PostgresSQL
+2. PostgreSQL
 
-In order to use them, set the appropriate env vars in your `.env` file.
- 
+In order to use them, set the appropriate env vars in your `.env` file. 
 
 ## Running Konga
 
@@ -146,7 +146,7 @@ Konga GUI will be available at `http://localhost:1337`
 ### Production
 
 ***************************************************************************************** 
-In case of `MySQL` or `PostgresSQL` adapters, Konga will not perform db migrations when running in production mode.
+In case of `MySQL` or `PostgreSQL` adapters, Konga will not perform db migrations when running in production mode.
 
 You can manually perform the migrations by calling ```$ node ./bin/konga.js  prepare``` 
 , passing the args needed for the database connectivity.
@@ -184,17 +184,16 @@ $ docker run -p 1337:1337 \
 #### To use one of the supported databases
 
 1. ##### Prepare the database
-> **Note**: You can skip this step if using the `mongo` adapter.
 
 You can prepare the database using an ephemeral container that runs the prepare command.
 
 **Args**
 
-argument  | description | default
-----------|-------------|--------
--c      | command | -
--a      | adapter (can be `postgres` or `mysql`) | -
--u     | full database connection url | -
+| argument | description                            | default |
+| -------- | -------------------------------------- | ------- |
+| -c       | command                                | -       |
+| -a       | adapter (can be `postgres` or `mysql`) | -       |
+| -u       | full database connection url           | -       |
 
 ```
 $ docker run --rm pantsel/konga:latest -c prepare -a {{adapter}} -u {{connection-uri}}
@@ -206,7 +205,7 @@ $ docker run --rm pantsel/konga:latest -c prepare -a {{adapter}} -u {{connection
 $ docker run -p 1337:1337 
              --network {{kong-network}} \ // optional
              -e "TOKEN_SECRET={{somerandomstring}}" \
-             -e "DB_ADAPTER=the-name-of-the-adapter" \ // 'mongo','postgres','sqlserver'  or 'mysql'
+             -e "DB_ADAPTER=the-name-of-the-adapter" \ // 'postgres' or 'mysql'
              -e "DB_HOST=your-db-hostname" \
              -e "DB_PORT=your-db-port" \ // Defaults to the default db port
              -e "DB_USER=your-db-user" \ // Omit if not relevant
@@ -222,7 +221,7 @@ $ docker run -p 1337:1337
  $ docker run -p 1337:1337 
               --network {{kong-network}} \ // optional
               -e "TOKEN_SECRET={{somerandomstring}}" \
-              -e "DB_ADAPTER=the-name-of-the-adapter" \ // 'mongo','postgres','sqlserver'  or 'mysql'
+              -e "DB_ADAPTER=the-name-of-the-adapter" \ // 'postgres' or 'mysql'
               -e "DB_URI=full-connection-uri" \
               -e "NODE_ENV=production" \ // or 'development' | defaults to 'development'
               --name konga \

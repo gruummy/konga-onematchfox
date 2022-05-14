@@ -12,19 +12,27 @@ module.exports = {
   /**
    * Generic count action for controller.
    *
-   * @param   {Request}   request
-   * @param   {Response}  response
+   * @param   {Request}   req
+   * @param   {Response}  res
    */
-  count: function count(request, response) {
-    var Model = actionUtil.parseModel(request);
+  count: function count(req, res) {
+
+    var parseBlueprintOptions = req.options.parseBlueprintOptions || req._sails.config.blueprints.parseBlueprintOptions;
+
+    // Set the blueprint action for parseBlueprintOptions.
+    req.options.blueprintAction = 'count';
+
+    var queryOptions = parseBlueprintOptions(req);
+
+    var Model = req._sails.models[queryOptions.using];
 
     Model
-      .count(actionUtil.parseCriteria(request))
+      .count(actionUtil.parseCriteria(req))
       .exec(function found(error, count) {
         if (error) {
-          response.negotiate(error);
+          res.serverError(error);
         } else {
-          response.ok({count: count});
+          res.ok({count: count});
         }
       })
     ;

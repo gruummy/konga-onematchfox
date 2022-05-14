@@ -8,8 +8,8 @@
 
   angular.module('frontend.apis')
     .service('ApiService', [
-      '$log', '$state', '$http', 'Semver',
-      function ($log, $state, $http, Semver) {
+      '$http', 'Semver',
+      function ($http, Semver) {
 
 
         /**

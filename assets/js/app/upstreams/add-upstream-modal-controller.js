@@ -8,10 +8,11 @@
 
   angular.module('frontend.upstreams')
     .controller('AddUpstreamModalController', [
-      '$scope', '$rootScope', '$log', '$state', 'ApiService', 'SettingsService',
-      '$uibModalInstance', 'Upstream', 'MessageService',
-      function controller($scope, $rootScope, $log, $state, ApiService, SettingsService,
-                          $uibModalInstance, Upstream, MessageService) {
+      '$scope', '$rootScope', '$log', '$uibModalInstance', 'Upstream',
+      'MessageService',
+      function controller($scope, $rootScope, $log, $uibModalInstance, Upstream,
+        MessageService
+      ) {
 
         $scope.upstream = {
           slots: 1000

@@ -42,7 +42,6 @@
 .tmp
 assets/bower_components
 charts
-config/local.js
 docs
 examples
 kongadata

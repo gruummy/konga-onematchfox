@@ -50,8 +50,7 @@
 
           data.passports.protocol = 'local'; // Make sure the protocol is set
 
-          console.log("data", data)
-          // return false;
+          data.node = data.id;
 
           UserModel
             .update(data.id, data)

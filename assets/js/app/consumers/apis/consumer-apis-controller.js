@@ -8,9 +8,9 @@
 
   angular.module('frontend.consumers')
     .controller('ConsumerApisController', [
-      '_','$scope', '$stateParams','$log', '$state','$uibModal','DialogService',
+      '_','$scope', '$stateParams','$log', ,'$uibModal','DialogService',
         'ConsumerService','ApiModel','ListConfig','UserService','PluginsService',
-      function controller(_,$scope,$stateParams, $log, $state, $uibModal,DialogService,
+      function controller(_,$scope,$stateParams, $log, $uibModal,DialogService,
                           ConsumerService,ApiModel, ListConfig,UserService,PluginsService) {
 
 

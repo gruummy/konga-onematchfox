@@ -8,10 +8,10 @@
 
   angular.module('frontend.apis')
     .controller('ApiMetricsController', [
-      '_','$scope','$rootScope', '$log', '$state','$stateParams','ApiService','$uibModal','InfoService',
-      'PluginsService','MessageService','SettingsService','$http','UserService', 'NetdataConnection',
-      function controller(_,$scope,$rootScope, $log, $state, $stateParams, ApiService,$uibModal, InfoService,
-                          PluginsService,MessageService,SettingsService,$http,UserService,NetdataConnection) {
+      '_','$scope','$rootScope', '$log', '$uibModal', 'PluginsService',
+      'UserService', 'NetdataConnection',
+      function controller(_,$scope,$rootScope, $uibModal, PluginsService,
+        $http, UserService, NetdataConnection) {
 
         google.charts.load('current', {'packages':['corechart']});
         google.charts.setOnLoadCallback(initDrawingCharts);

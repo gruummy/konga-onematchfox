@@ -9,12 +9,12 @@
   angular.module('frontend.connections')
     .controller('ConnectionsController', [
       '_', '$scope', '$rootScope', '$q', '$log', '$ngBootbox', 'UserModel', '$http',
-      'SocketHelperService', 'AuthService', 'UserService', 'SettingsService', 'MessageService',
-      '$state', '$uibModal', 'DialogService', 'NodeModel', '$localStorage', 'InfoService',
+      'SocketHelperService', 'UserService', 'SettingsService', 'MessageService',
+      '$uibModal', 'DialogService', 'NodeModel', '$localStorage', 'InfoService',
       'ListConfig',
       function controller(_, $scope, $rootScope, $q, $log, $ngBootbox, UserModel, $http,
-                          SocketHelperService, AuthService, UserService, SettingsService, MessageService,
-                          $state, $uibModal, DialogService, NodeModel, $localStorage, InfoService,
+                          SocketHelperService, UserService, SettingsService, MessageService,
+                          $uibModal, DialogService, NodeModel, $localStorage, InfoService,
                           ListConfig) {
 
 
@@ -249,17 +249,20 @@
           }else{
             UserModel
               .update(UserService.user().id, {
-                node: isActive(node) ? null : node
+                node: isActive(node) ? null : node.id
               }).then(function onSuccess(res) {
-              var credentials = $localStorage.credentials
-              var user = res.data;
-              if (!user.node) {
-                delete credentials.user.node;
-              } else {
-                credentials.user.node = node;
-              }
+                var credentials = $localStorage.credentials
+                var user = res.data;
+                if (!user.node) {
+                  delete credentials.user.node;
+                } else {
+                  credentials.user.node = node;
+                }
 
-              $rootScope.$broadcast('user.node.updated', res.data.node)
+                $rootScope.$broadcast('user.node.updated', res.data.node)
+              }
+            ).catch(function onError(err) {
+              console.log(err)
             })
           }
         }
@@ -456,7 +459,7 @@
         function updateUserNode(node) {
           UserModel
             .update(UserService.user().id, {
-              node: node
+              node: node.id
             })
             .then(
               function onSuccess(res) {

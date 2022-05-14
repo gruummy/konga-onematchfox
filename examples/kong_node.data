@@ -3,6 +3,12 @@ module.exports = [
         "name": "kong",
         "type": "default",
         "kong_admin_url": "http://kong:8001",
+        "health_checks": true,
+    },
+    {
+        "name": "localhost",
+        "type": "default",
+        "kong_admin_url": "http://localhost:8001",
         "health_checks": false,
     }
 ]

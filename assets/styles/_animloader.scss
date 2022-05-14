@@ -2,7 +2,9 @@ $animationLength: 1.5s;
 $animationRadius: 12px;
 $dotSize: 8px;
 
-.sampleContainer { margin-top: 250px; }
+.sampleContainer {
+  margin-top: 250px;
+}
 
 .anim-loader {
   position: relative;
@@ -28,7 +30,7 @@ $dotSize: 8px;
 
 .dot_2 {
   animation: animateDot2 $animationLength linear infinite;
-  animation-delay: $animationLength / 3;
+  animation-delay: calc($animationLength / 3);
   left: $animationRadius * 2;
 }
 
@@ -39,34 +41,66 @@ $dotSize: 8px;
 
 .dot_4 {
   animation: animateDot4 $animationLength linear infinite;
-  animation-delay: $animationLength / 3;
+  animation-delay: calc($animationLength / 3);
   left: $animationRadius * 2;
 }
 
 @keyframes animateDot1 {
-  0%{ transform: rotate(0deg) translateX(-$animationRadius); }
-  25% { transform: rotate(180deg) translateX(-$animationRadius); }
-  75% { transform: rotate(180deg) translateX(-$animationRadius); }
-  100% { transform: rotate(360deg) translateX(-$animationRadius); }
+  0% {
+    transform: rotate(0deg) translateX(-$animationRadius);
+  }
+  25% {
+    transform: rotate(180deg) translateX(-$animationRadius);
+  }
+  75% {
+    transform: rotate(180deg) translateX(-$animationRadius);
+  }
+  100% {
+    transform: rotate(360deg) translateX(-$animationRadius);
+  }
 }
 
 @keyframes animateDot2 {
-  0%{ transform: rotate(-0deg) translateX(-$animationRadius); }
-  25% { transform: rotate(-180deg) translateX(-$animationRadius); }
-  75% { transform: rotate(-180deg) translateX(-$animationRadius); }
-  100% { transform: rotate(-360deg) translateX(-$animationRadius); }
+  0% {
+    transform: rotate(-0deg) translateX(-$animationRadius);
+  }
+  25% {
+    transform: rotate(-180deg) translateX(-$animationRadius);
+  }
+  75% {
+    transform: rotate(-180deg) translateX(-$animationRadius);
+  }
+  100% {
+    transform: rotate(-360deg) translateX(-$animationRadius);
+  }
 }
 
 @keyframes animateDot3 {
-  0%{ transform: rotate(0deg) translateX($animationRadius); }
-  25% { transform: rotate(180deg) translateX($animationRadius); }
-  75% { transform: rotate(180deg) translateX($animationRadius); }
-  100% { transform: rotate(360deg) translateX($animationRadius); }
+  0% {
+    transform: rotate(0deg) translateX($animationRadius);
+  }
+  25% {
+    transform: rotate(180deg) translateX($animationRadius);
+  }
+  75% {
+    transform: rotate(180deg) translateX($animationRadius);
+  }
+  100% {
+    transform: rotate(360deg) translateX($animationRadius);
+  }
 }
 
 @keyframes animateDot4 {
-  0%{ transform: rotate(-0deg) translateX($animationRadius); }
-  25% { transform: rotate(-180deg) translateX($animationRadius); }
-  75% { transform: rotate(-180deg) translateX($animationRadius); }
-  100% { transform: rotate(-360deg) translateX($animationRadius); }
+  0% {
+    transform: rotate(-0deg) translateX($animationRadius);
+  }
+  25% {
+    transform: rotate(-180deg) translateX($animationRadius);
+  }
+  75% {
+    transform: rotate(-180deg) translateX($animationRadius);
+  }
+  100% {
+    transform: rotate(-360deg) translateX($animationRadius);
+  }
 }

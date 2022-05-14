@@ -117,7 +117,7 @@ passport.connect = function connect(request, query, profile, next) {
 
             // Save any updates to the Passport before moving on
             passport
-              .save(function callback(error, passport) {
+              .update(function callback(error, passport) {
                 if (error) {
                   next(error);
                 } else {

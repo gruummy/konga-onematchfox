@@ -4,9 +4,9 @@
   angular.module('frontend.core.auth.services')
     .factory('AuthService', [
       '$http', '$state', '$localStorage', '$rootScope',
-      'AccessLevels', 'BackendConfig', 'MessageService',
+      'AccessLevels', 'MessageService',
       function factory($http, $state, $localStorage, $rootScope,
-                       AccessLevels, BackendConfig, MessageService) {
+                       AccessLevels, MessageService) {
         return {
           /**
            * Method to authorize current user with given access level in application.

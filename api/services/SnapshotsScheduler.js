@@ -6,7 +6,6 @@ var tasks = {};
 var semver = require('semver');
 var KongService = require('./KongService')
 var SnapshotsService = require('./SnapshotsService');
-var Utils = require('../helpers/utils');
 
 module.exports = {
 
@@ -34,10 +33,10 @@ module.exports = {
             sails.log.error("SnapshotScheduler:Running scheduled task", "Fetch node", node);
 
             SnapshotsService.snapshot(null, node);
-
           });
-
-      }, false);
+      }, {
+        scheduled: false
+      });
 
       tasks[schedule.id].start();
     } else {
@@ -49,7 +48,7 @@ module.exports = {
   remove: function (schedule) {
     if (tasks[schedule.id]) {
       sails.log.debug("SnapshotScheduler:remove", "Removing schedule", schedule);
-      tasks[schedule.id].destroy();
+      tasks[schedule.id].stop();
       delete tasks[schedule.id];
     }
   },
@@ -68,7 +67,7 @@ module.exports = {
 
       var endpoints = ['/apis', '/plugins', '/consumers']
 
-      status.version = Utils.ensureSemverFormat(status.version);
+      status.version = sails.helpers.ensureSemverFormat(status.version);
 
       if (semver.gte(status.version, '0.10.0')) {
         endpoints = endpoints.concat(['/upstreams']);

@@ -35,11 +35,11 @@
       }
     ])
     .controller('SignupController', [
-          '$scope', '$state',
-          'AuthService', 'FocusOnService','MessageService','UserModel',
+          '$scope', '$state', 'AuthService', 'FocusOnService', 'MessageService',
+          'UserModel',
           function controller(
-              $scope, $state,
-              AuthService, FocusOnService, MessageService, UserModel
+              $scope, $state, AuthService, FocusOnService, MessageService,
+              UserModel
           ) {
 
 

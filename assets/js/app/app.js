@@ -40,9 +40,9 @@
    *  4) Set up application routes
    */
   angular.module('frontend')
-    .config(function ($logProvider) {
+    .config(['$logProvider', function ($logProvider) {
       $logProvider.debugEnabled(window.enableLogs);
-    })
+    }])
 
     .value('HttpTimeout', 20000)
 
@@ -68,7 +68,7 @@
       $provide.decorator('$templateFactory', ['$delegate', templateFactoryDecorator]);
     }])
     .config(['$provide', function ($provide) {
-      $provide.decorator('$state', function ($delegate) {
+      $provide.decorator('$templateFactory', ['$delegate', function ($delegate) {
         var originalTransitionTo = $delegate.transitionTo;
         $delegate.transitionTo = function (to, toParams, options) {
           return originalTransitionTo(to, toParams, angular.extend({
@@ -76,17 +76,15 @@
           }, options));
         };
         return $delegate;
-      });
+      }]);
     }])
     .config([
-      '$stateProvider', '$locationProvider', '$urlRouterProvider', '$httpProvider', '$sailsSocketProvider',
-      'cfpLoadingBarProvider',
+      '$stateProvider', '$locationProvider', '$urlRouterProvider',
+      '$httpProvider', '$sailsSocketProvider', 'cfpLoadingBarProvider',
       'toastrConfig',
-      'AccessLevels',
-      function config($stateProvider, $locationProvider, $urlRouterProvider, $httpProvider, $sailsSocketProvider,
-                      cfpLoadingBarProvider,
-                      toastrConfig,
-                      AccessLevels) {
+      function config($stateProvider, $locationProvider, $urlRouterProvider,
+        $httpProvider, $sailsSocketProvider, cfpLoadingBarProvider,
+        toastrConfig) {
         $httpProvider.defaults.useXDomain = true;
 
         delete $httpProvider.defaults.headers.common['X-Requested-With'];
@@ -130,7 +128,6 @@
 
         // Main state provider for frontend application
         $stateProvider
-
           .state('frontend', {
             abstract: true,
             data: {
@@ -166,12 +163,12 @@
    */
   angular.module('frontend')
     .run([
-      '$rootScope', '$state', '$stateParams', '$injector',
-      'editableOptions', 'editableThemes', '$templateCache', 'NodesService',
-      'AuthService', 'cfpLoadingBar', 'UserService',
-      function run($rootScope, $state, $stateParams, $injector,
-                   editableOptions, editableThemes, $templateCache, NodesService,
-                   AuthService, cfpLoadingBar, UserService) {
+      '$rootScope', '$state', '$stateParams', 'editableOptions',
+      'editableThemes', '$templateCache', 'AuthService', 'cfpLoadingBar',
+      'UserService',
+      function run($rootScope, $state, $stateParams, editableOptions,
+        editableThemes, $templateCache, AuthService, cfpLoadingBar,
+        UserService) {
 
         $rootScope.$on('$routeChangeStart', function (event, next, current) {
           if (typeof(current) !== 'undefined') {
@@ -275,10 +272,11 @@
         //});
       }
     ])
-    .controller('MainController', ['$log', '$scope', '$rootScope', 'Settings', 'NodeModel', 'Semver',
-      'UserService', 'InfoService', 'AuthService', 'SubscriptionsService', 'NotificationsService',
-      function ($log, $scope, $rootScope, Settings, NodeModel, Semver,
-                UserService, InfoService, AuthService, SubscriptionsService, NotificationsService) {
+    .controller('MainController', ['$log', '$scope', '$rootScope', 'Settings',
+      'Semver', 'UserService', 'InfoService', 'AuthService',
+      'SubscriptionsService',
+      function ($log, $scope, $rootScope, Settings, Semver, UserService,
+        InfoService, AuthService, SubscriptionsService) {
 
         $rootScope.user = UserService.user();
         $rootScope.konga_version = window.konga_version

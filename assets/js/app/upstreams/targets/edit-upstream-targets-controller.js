@@ -8,10 +8,10 @@
 
   angular.module('frontend.upstreams')
     .controller('EditUpstreamTargetsController', [
-      '_','$scope', '$rootScope', '$stateParams',
-      '$log', '$state', 'Upstream', 'MessageService', '$uibModal', 'DataModel', 'ListConfig', '$http', 'DialogService',
-      function controller(_,$scope, $rootScope, $stateParams,
-                          $log, $state, Upstream, MessageService, $uibModal, DataModel, ListConfig, $http, DialogService) {
+      '_', '$scope', '$rootScope', '$stateParams', 'Upstream', 'MessageService',
+      '$uibModal', 'DataModel', 'ListConfig', '$http', 'DialogService',
+      function controller(_, $scope, $rootScope, $stateParams, Upstream,
+        MessageService, $uibModal, DataModel, ListConfig, $http, DialogService) {
 
         var targetsEndpoint = $rootScope.compareKongVersion('0.12.0') >= 0 ? '/targets' : '/targets/active';
         var Target = new DataModel('kong/upstreams/' + $stateParams.id + targetsEndpoint, true)
@@ -77,8 +77,8 @@
             ariaDescribedBy: 'modal-body',
             templateUrl: 'js/app/upstreams/targets/add-target-modal.html',
             controller: [
-              '$scope', '$rootScope', '$log', '$uibModalInstance', 'DataModel', 'MessageService', '_upstream',
-              function ($scope, $rootScope, $log, $uibModalInstance, DataModel, MessageService, _upstream) {
+              '$scope', '$log', '$uibModalInstance', 'DataModel', 'MessageService', '_upstream',
+              function ($scope, $log, $uibModalInstance, DataModel, MessageService, _upstream) {
 
                 var targetModel = new DataModel('kong/upstreams/' + _upstream.id + '/targets', true)
 

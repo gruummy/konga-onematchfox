@@ -8,12 +8,9 @@
 
   angular.module('frontend.upstreams')
     .controller('EditUpstreamDetailsController', [
-      '_', '$scope', '$rootScope', '$stateParams',
-      '$log', '$state', 'Upstream', 'MessageService',
-      function controller(_, $scope, $rootScope, $stateParams,
-                          $log, $state, Upstream, MessageService) {
-
-
+      '_', '$scope', '$rootScope', '$log', 'Upstream', 'MessageService',
+      function controller(_, $scope, $rootScope, $log, Upstream, MessageService
+      ) {
         $scope.context = 'update';
 
         $scope.onTagInputKeyPress = function ($event) {

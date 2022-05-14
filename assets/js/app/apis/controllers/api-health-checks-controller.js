@@ -8,8 +8,8 @@
 
   angular.module('frontend.apis')
     .controller('ApiHealthChecksController', [
-      '$scope', '$log', '$state','ApiService','ApiHCModel','$uibModal','MessageService','SettingsService',
-      function controller($scope, $log, $state, ApiService, ApiHCModel,$uibModal,MessageService,SettingsService) {
+      '$scope', 'ApiHCModel', 'MessageService',
+      function controller($scope, ApiHCModel, MessageService) {
 
 
           $scope.toggleApiHC = function() {

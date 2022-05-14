@@ -1,12 +1,6 @@
-
-
 var HealthCheckEvents = require("../events/upstream-health-checks")
 
-
-
 /**
- * load-db.js
- *
  * This file contains a custom hook, that will be run after sails.js orm hook is loaded. Purpose of this hook is to
  * check that database contains necessary initial data for application.
  */

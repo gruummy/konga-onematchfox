@@ -27,8 +27,8 @@
             if (
                 response.data &&
                 response.data.error &&
-              response.data.status &&
-              response.data.status !== 200
+                response.data.status &&
+                response.data.status !== 200
             ) {
               return $q.reject(response);
             } else {

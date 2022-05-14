@@ -8,7 +8,7 @@
  * request options (which impact the behavior of blueprint actions).
  *
  * You may also override any of these settings on a per-controller basis
- * by defining a '_config' key in your controller defintion, and assigning it
+ * by defining a '_config' key in your controller definition, and assigning it
  * a configuration object with overrides for the settings in this file.
  * A lot of the configuration options below affect so-called "CRUD methods",
  * or your controllers' `find`, `create`, `update`, and `destroy` actions.
@@ -111,17 +111,6 @@ module.exports.blueprints = {
    ***************************************************************************/
   pluralize: false,
 
-  /***************************************************************************
-   *                                                                          *
-   * Whether the blueprint controllers should populate model fetches with     *
-   * data from other models which are linked by associations                  *
-   *                                                                          *
-   * If you have a lot of data in one-to-many associations, leaving this on   *
-   * may result in very heavy api calls                                       *
-   *                                                                          *
-   ***************************************************************************/
-  populate: false,
-
   /****************************************************************************
    *                                                                           *
    * Whether to run Model.watch() in the find and findOne blueprint actions.   *
@@ -135,13 +124,4 @@ module.exports.blueprints = {
    * handling logic.
    */
   mirror: true,
-
-  /****************************************************************************
-   *                                                                           *
-   * The default number of records to show in the response from a "find"       *
-   * action. Doubles as the default size of populated arrays if populate is    *
-   * true.                                                                     *
-   *                                                                           *
-   ****************************************************************************/
-  defaultLimit: 4294967295
 };

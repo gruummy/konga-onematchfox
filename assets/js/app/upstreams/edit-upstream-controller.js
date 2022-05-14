@@ -8,11 +8,10 @@
 
   angular.module('frontend.upstreams')
     .controller('EditUpstreamController', [
-      '$scope', '$rootScope','$stateParams','UserService',
-        '$log', '$state','Upstream','MessageService',
-      function controller($scope,$rootScope,$stateParams,UserService,
-                          $log, $state,Upstream, MessageService ) {
-
+      '$scope', '$stateParams','UserService', '$log', '$state', 'Upstream',
+      function controller($scope, $stateParams, UserService, $log, $state,
+        Upstream
+      ) {
           $scope.upstreamId = $stateParams.id
           $scope.sections = [
               {

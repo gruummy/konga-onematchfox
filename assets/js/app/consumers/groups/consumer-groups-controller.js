@@ -8,16 +8,16 @@
 
   angular.module('frontend.consumers')
     .controller('ConsumerGroupsController', [
-      '_', '$scope', '$log', '$state', 'ConsumerService','$stateParams', 'ACLModel', 'ListConfig',
-      'MessageService', 'DialogService', '$uibModal',
-      function controller(_, $scope, $log, $state, ConsumerService,$stateParams, ACLModel, ListConfig,
-                          MessageService, DialogService, $uibModal) {
+      '_', '$scope', 'ConsumerService', 'ACLModel', 'ListConfig',
+      'DialogService', '$uibModal',
+      function controller(_, $scope, ConsumerService, ACLModel, ListConfig,
+                          DialogService, $uibModal) {
 
         ACLModel.setScope($scope, false, 'items', 'itemCount');
         $scope = angular.extend($scope, angular.copy(ListConfig.getConfig('consumerACLs',ACLModel)));
         $scope.addGroup = addGroup
         $scope.deleteGroup = deleteConsumerGroup
-        
+
         function addGroup(consumer) {
           $uibModal.open({
             animation: true,

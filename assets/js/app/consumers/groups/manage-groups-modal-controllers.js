@@ -9,10 +9,10 @@
   // Controller for new author creation.
   angular.module('frontend.consumers.groups')
     .controller('ManageKongGroupController', [
-      '$scope', '$rootScope', '$log','$state','$uibModal','KongGroupModel','DialogService',
+      '$scope', '$rootScope', '$log', '$uibModal','KongGroupModel','DialogService',
       'MessageService','$uibModalInstance','_groups',
       function controller(
-        $scope, $rootScope, $log, $state, $uibModal, KongGroupModel, DialogService,
+        $scope, $rootScope, $log, $uibModal, KongGroupModel, DialogService,
         MessageService,$uibModalInstance, _groups
       ) {
 

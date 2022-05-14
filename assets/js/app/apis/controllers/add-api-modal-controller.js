@@ -8,10 +8,10 @@
 
   angular.module('frontend.apis')
     .controller('AddApiModalController', [
-      '$scope', '$rootScope','$log', '$state','ApiService','SettingsService',
-        '$uibModalInstance','MessageService',
-      function controller($scope,$rootScope, $log, $state, ApiService, SettingsService,
-                          $uibModalInstance, MessageService ) {
+      '$scope', '$rootScope','$log', 'ApiService', '$uibModalInstance',
+      'MessageService',
+      function controller($scope, $rootScope, $log, ApiService,
+        $uibModalInstance, MessageService ) {
 
 
           var availableFormattedVersion = ApiService.getLastAvailableFormattedVersion($rootScope.Gateway.version);

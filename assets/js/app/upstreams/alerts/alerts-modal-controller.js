@@ -8,13 +8,9 @@
 
     angular.module('frontend.upstreams')
         .controller('AlertsModalController', [
-            '_','$scope', '$rootScope','$q','$log','UserModel',
-            'SocketHelperService','UserService','SettingsService','MessageService',
-            '$state','DialogService','Upstream','$localStorage', 'DataModel',
+            '_','$scope', '$rootScope', 'UserService', 'DataModel',
             'ListConfig', '$uibModalInstance', '_upstreams',
-            function controller(_,$scope, $rootScope,$q,$log,UserModel,
-                                SocketHelperService, UserService,SettingsService, MessageService,
-                                $state,DialogService,Upstream,$localStorage, DataModel,
+            function controller(_, $scope, $rootScope, UserService, DataModel,
                                 ListConfig, $uibModalInstance, _upstreams ) {
 
 

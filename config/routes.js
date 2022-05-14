@@ -23,11 +23,6 @@
  */
 
 module.exports.routes = {
-  // See https://github.com/balderdashy/sails/issues/2062
-  'OPTIONS /*': function (req, res) {
-    res.send(200);
-  },
-
   '/': async (req, res) => {
 
     const baseUrl = process.env.BASE_URL ? process.env.BASE_URL : '';
@@ -77,6 +72,8 @@ module.exports.routes = {
     view: '500'
   },
 
+  'GET /csrfToken': { action: 'security/grant-csrf-token' },
+
   // First time registration
   'POST /register': 'AuthController.register',
 
@@ -95,14 +92,6 @@ module.exports.routes = {
 
 
   //'POST /consumers/sync'                 : 'ConsumerController.sync',
-
-
-
-  // Kong 0.10.x certificates routes
-  // These must be handled by KONGA
-  // 'POST /kong/certificates': 'KongCertificatesController.upload',
-  // 'PATCH /kong/certificates/:id': 'KongCertificatesController.update',
-
 
   // Snapshots
   'POST /api/snapshots/take': 'SnapshotController.takeSnapShot',
@@ -136,10 +125,7 @@ module.exports.routes = {
   'GET /api/kong_services/:id/consumers': 'KongServicesController.consumers',
   'GET /api/kong_routes/:id/consumers': 'KongRoutesController.consumers',
 
-
-  'GET /api/settings': 'SettingsController.find',
   'GET /api/settings/integrations': 'SettingsController.getIntegrations',
-
 
   /**
    * Fix Kong 1.x Listing routes
@@ -155,11 +141,14 @@ module.exports.routes = {
    */
 
   'GET /kong': 'KongProxyController.proxy',
-  'GET /kong/*': 'KongProxyController.listProxy',
+  'GET /kong/*': {
+    controller: 'KongProxyController',
+    action: 'listProxy',
+    skipAssets: true
+  },
   'POST /kong/*': 'KongProxyController.proxy',
   'PUT /kong/*': 'KongProxyController.proxy',
   'PATCH /kong/*': 'KongProxyController.proxy',
   'DELETE /kong/*': 'KongProxyController.proxy'
-
 
 };

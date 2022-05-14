@@ -15,16 +15,13 @@ function alphanum(value) {
     return true;
 }
 
-module.exports = function createUser(request, response, next) {
+module.exports = function createUser(request, _, next) {
     sails.log.verbose(__filename + ':' + __line + ' [Policy.createUser() called]');
 
     if (!request.body.passports) return next()
 
     var password = request.body.passports.password
     var confirmation = request.body.password_confirmation
-
-    sails.log('[Policy.createUser()] -> password : ' + password);
-    sails.log('[Policy.createUser()] -> confirmation : ' + confirmation);
 
     if (!password) {
         var error = new Error();
@@ -89,6 +86,18 @@ module.exports = function createUser(request, response, next) {
 
         return next(error);
     } else {
+      // HACK ALERT: Feels really naff doing this here but `User.beforeCreate`
+      // was never being fired? Either conflicts with this method or perhaps
+      // only gets called after validation?
+
+      Passport.create(request.body.passports, function(err, createdPassport) {
+        // TODO:
+        // - Orphaned passport record created even if user is not
+        // - Failure to create user not actually displayed in UI? E.g. require field not populated
+        if (err) next(err);
+        request.body.passports = [createdPassport.id]
+
         next();
+      }, { fetch: true });
     }
 };

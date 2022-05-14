@@ -8,8 +8,8 @@
 
   angular.module('frontend.consumers')
     .controller('ConsumerDetailsController', [
-      '_', '$scope', '$log', '$state', 'ConsumerModel', 'ListConfig', 'MessageService',
-      function controller(_, $scope, $log, $state, ConsumerModel, ListConfig, MessageService) {
+      '_', '$scope', '$log', 'ConsumerModel', 'ListConfig', 'MessageService',
+      function controller(_, $scope, $log, ConsumerModel, ListConfig, MessageService) {
 
         ConsumerModel.setScope($scope, false, 'items', 'itemCount');
         $scope = angular.extend($scope, angular.copy(ListConfig.getConfig('consumer', ConsumerModel)));

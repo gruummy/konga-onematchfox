@@ -56,9 +56,8 @@
                         },
                         resolve: {
                             _gateway: [
-                                'InfoService',
                                 '$rootScope',
-                                function (InfoService, $rootScope) {
+                                function ($rootScope) {
                                     return new Promise((resolve, reject) => {
                                         var watcher = $rootScope.$watch('Gateway', function (newValue, oldValue) {
                                             if (newValue) {

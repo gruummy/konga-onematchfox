@@ -8,16 +8,10 @@
 
     angular.module('frontend.upstreams')
         .controller('UpstreamsController', [
-            '_','$scope', '$rootScope','$q','$log','UserModel',
-            'SocketHelperService','UserService','SettingsService','MessageService',
-            '$state','$uibModal','DialogService','Upstream','$localStorage', 'DataModel',
-            'ListConfig',
-            function controller(_,$scope, $rootScope,$q,$log,UserModel,
-                                SocketHelperService, UserService,SettingsService, MessageService,
-                                $state, $uibModal,DialogService,Upstream,$localStorage, DataModel,
-                                ListConfig ) {
-
-
+            '_', '$scope', '$rootScope', 'UserService', '$state',
+            '$uibModal', 'Upstream', 'DataModel', 'ListConfig',
+            function controller(_, $scope, $rootScope, UserService, $state,
+              $uibModal, Upstream, DataModel, ListConfig) {
                 Upstream.setScope($scope, false, 'items', 'itemCount');
                 $scope = angular.extend($scope, angular.copy(ListConfig.getConfig('upstream',Upstream)));
                 $scope.user = UserService.user();

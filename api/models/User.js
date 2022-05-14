@@ -2,7 +2,6 @@
 
 var _ = require('lodash');
 var async = require('async');
-var defSeedData = require('../../config/default-seed-data.js');
 
 /**
  * User.js
@@ -12,13 +11,12 @@ var defSeedData = require('../../config/default-seed-data.js');
  */
 
 
-var defaultModel = _.merge(_.cloneDeep(require('../base/Model')), {
+module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
   tableName: "konga_users",
-  autoPK: false,
+  primaryKey: 'id',
   attributes: {
     id: {
-      type: 'integer',
-      primaryKey: true,
+      type: 'number',
       unique: true,
       autoIncrement: true
     },
@@ -28,9 +26,10 @@ var defaultModel = _.merge(_.cloneDeep(require('../base/Model')), {
       required: true
     },
     email: {
-      type: 'email',
+      type: 'string',
       unique: true,
       required: true
+      // isEmail: true, // TODO
     },
     firstName: {
       type: 'string'
@@ -68,48 +67,22 @@ var defaultModel = _.merge(_.cloneDeep(require('../base/Model')), {
     },
   },
 
-  afterDestroy: function (values, cb) {
+  afterDestroy: function (record, cb) {
 
-    sails.log("User:afterDestroy:called => ", values);
+    sails.log("User:afterDestroy:called => ", record);
 
 
     var fns = [];
 
-    values.forEach(function (user) {
-      fns.push(function (callback) {
-        // Delete passports
-        sails.models.passport.destroy({user: user.id})
-          .exec(callback)
-      })
+    fns.push(function (callback) {
+      // Delete passports
+      // TODO: Does this actually work now? Are the passports associated with
+      // a user or should we rather delete them based on user.passports?
+      sails.models.passport.destroy({user: record.id})
+        .exec(callback)
     })
 
     async.series(fns, cb);
 
   },
-
-  seedData: defSeedData.userSeedData.map(function (orig) {
-    return {
-      "username": orig.username,
-      "email": orig.email,
-      "firstName": orig.firstName,
-      "lastName": orig.lastName,
-      "admin": orig.admin,
-      "active": orig.active
-    }
-  })
 });
-
-var mongoModel = function () {
-  var obj = _.cloneDeep(defaultModel)
-  delete obj.autoPK
-  delete obj.attributes.id
-  return obj;
-}
-
-if(sails.config.models.connection == 'postgres' && process.env.DB_PG_SCHEMA) {
-  defaultModel.meta =  {
-    schemaName: process.env.DB_PG_SCHEMA
-  }
-}
-
-module.exports = sails.config.models.connection == 'mongo' ? mongoModel() : defaultModel

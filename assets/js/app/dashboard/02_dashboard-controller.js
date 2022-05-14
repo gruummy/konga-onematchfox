@@ -8,9 +8,9 @@
 
   angular.module('frontend.dashboard')
     .controller('DashboardController', [
-      '$scope', '$rootScope','$log', '$state','$q','InfoService','$localStorage','HttpTimeout', '$location',
+      '$scope', '$rootScope','$log', '$q','InfoService','$localStorage','HttpTimeout',
         'SettingsService', 'NodeModel','$timeout', 'MessageService','UserModel','UserService','Semver','$http',
-      function controller($scope,$rootScope, $log, $state,$q,InfoService,$localStorage,HttpTimeout, $location,
+      function controller($scope,$rootScope, $log, $q,InfoService,$localStorage,HttpTimeout,
                           SettingsService, NodeModel, $timeout, MessageService, UserModel, UserService, Semver, $http) {
 
 
@@ -300,7 +300,7 @@
           }
 
 
-          
+
 
           var cancelNextLoad = function() {
               $timeout.cancel(loadPromise);

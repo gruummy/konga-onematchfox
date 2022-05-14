@@ -1,5 +1,5 @@
 /**
- * `buildProd`
+ * `tasks/register/buildProd.js`
  *
  * ---------------------------------------------------------------
  *
@@ -7,12 +7,8 @@
  * run `sails www` in a production environment, e.g.:
  * `NODE_ENV=production sails www`
  *
- * This generates a folder containing your compiled (and usually minified)
- * assets.  The most common use case for this is bundling up files to
- * deploy to a CDN.
- *
  * For more information see:
- *   http://sailsjs.org/documentation/anatomy/my-app/tasks/register/build-prod-js
+ *   https://sailsjs.com/anatomy/tasks/register/build-prod.js
  *
  */
 module.exports = function(grunt) {
@@ -21,9 +17,12 @@ module.exports = function(grunt) {
     'concat',
     'uglify',
     'cssmin',
+    'hash',//« Cache-busting
+    'copy:beforeLinkBuildProd',//« For prettier URLs after cache-busting
     'linkAssetsBuildProd',
     'clean:build',
-    'copy:build'
+    'copy:build',
+    'clean:afterBuildProd'
   ]);
 };
 

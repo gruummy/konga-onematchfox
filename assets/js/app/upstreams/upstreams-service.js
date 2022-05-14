@@ -8,8 +8,8 @@
 
   angular.module('frontend.upstreams')
     .service('UpstreamsService', [
-        '$log', '$state','$http',
-      function( $log, $state, $http) {
+      '$http',
+      function($http) {
 
           var path = '/upstreams'
 

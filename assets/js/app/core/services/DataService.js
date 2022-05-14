@@ -122,14 +122,20 @@
            */
           update: function update(endPoint, identifier, data) {
             return $sailsSocket
-              .put(_parseEndPointUrl(endPoint, identifier), data);
+              .patch(_parseEndPointUrl(endPoint, identifier), data);
           },
 
-
-          // Change to http because kong doesn't allow PUT and $sailsSocket doesn't support PATCH
+          /**
+           * Service method to update or create specified end point object.
+           *
+           * @param   {string}    endPoint    Name of the end point
+           * @param   {{}}        data        Data to update
+           *
+           * @returns {Promise|*}
+           */
           updateOrCreate: function update(endPoint, data) {
-            return $http
-                .put(_parseEndPointUrl(endPoint), data);
+            return $sailsSocket
+                .patch(_parseEndPointUrl(endPoint), data);
           },
 
           /**

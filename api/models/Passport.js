@@ -17,17 +17,17 @@ var _ = require('lodash');
  * weight as possible as the application only needs to serialize and deserialize
  * the user, but not the authentication data, to and from the session.
  */
-var defaultModel = {
+module.exports = {
   schema: true,
+  meta: {
+    schemaName: process.env.DB_PG_SCHEMA
+  },
   tableName : "konga_passports",
-  autoPK : false,
+  primaryKey: 'id',
 
   attributes: {
-
-
     id : {
-      type: 'integer',
-      primaryKey: true,
+      type: 'number',
       unique: true,
       autoIncrement : true
     },
@@ -41,8 +41,9 @@ var defaultModel = {
      * party service (e.g. 'oauth', 'oauth2', 'openid').
      */
     protocol: {
-      type: 'alphanumeric',
+      type: 'string',
       required: true
+      // TODO: Validation alphanumeric
     },
 
     /**
@@ -70,7 +71,8 @@ var defaultModel = {
      * and a `refreshToken` will be issued.
      */
     provider: {
-      type: 'alphanumericdashed'
+      type: 'string'
+      // TODO: Validation alphanumericdashed
     },
 
     identifier: {
@@ -93,16 +95,17 @@ var defaultModel = {
     user: {
       model: 'User'
     },
+  },
 
-    /**
-     * Validate password used by the local strategy.
-     *
-     * @param   {string}    password    The password to validate
-     * @param   {Function}  next
-     */
-    validatePassword: function validatePassword(password, next) {
-      bcrypt.compare(password, this.password, next);
-    }
+  /**
+   * Validate password used by the local strategy.
+   *
+   * @param   {Object}    passport    The passport to check
+   * @param   {string}    password    The password to validate
+   * @param   {Function}  next
+   */
+  validatePassword: function (passport, password, next) {
+    bcrypt.compare(password, passport.password, next);
   },
 
   /**
@@ -111,7 +114,7 @@ var defaultModel = {
    * @param   {Object}    passport    The soon-to-be-created Passport
    * @param   {Function}  next
    */
-  beforeCreate: function beforeCreate(passport, next) {
+  beforeCreate: function (passport, next) {
     if (passport.hasOwnProperty('password')) {
       bcrypt.hash(passport.password, 10, function callback(error, hash) {
         passport.password = hash;
@@ -129,15 +132,11 @@ var defaultModel = {
    * @param   {Object}    passport    Values to be updated
    * @param   {Function}  next
    */
-  beforeUpdate: function beforeUpdate(passport, next) {
-
-      sails.log("########################################",passport)
+  beforeUpdate: function (passport, next) {
 
     if (passport.hasOwnProperty('password')) {
-
       bcrypt.hash(passport.password, 10, function callback(error, hash) {
         passport.password = hash;
-
         next(error, passport);
       });
     } else {
@@ -145,20 +144,3 @@ var defaultModel = {
     }
   }
 };
-
-
-var mongoModel = function() {
-  var obj = _.cloneDeep(defaultModel)
-  delete obj.autoPK
-  delete obj.attributes.id
-  return obj;
-}
-
-if(sails.config.models.connection == 'postgres' && process.env.DB_PG_SCHEMA) {
-  defaultModel.meta =  {
-    schemaName: process.env.DB_PG_SCHEMA
-  }
-}
-
-
-module.exports = sails.config.models.connection == 'mongo' ? mongoModel() : defaultModel

@@ -3,13 +3,12 @@
 var _ = require('lodash');
 var Scheduler = require("../services/SnapshotsScheduler");
 
-var defaultModel = _.merge(_.cloneDeep(require('../base/Model')), {
+module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
     tableName: "konga_kong_snapshot_schedules",
-    autoPK: false,
+    primaryKey: 'id',
     attributes: {
         id: {
-            type: 'integer',
-            primaryKey: true,
+            type: 'number',
             unique: true,
             autoIncrement: true
         },
@@ -31,73 +30,48 @@ var defaultModel = _.merge(_.cloneDeep(require('../base/Model')), {
         },
 
         lastRunAt : {
-            type : 'date',
-            defaultsTo : null
+            type : 'string',
+            columnType: 'date',
         }
     },
 
     beforeUpdate: function (values, cb) {
-        sails.log("SnapshotSchedule:beforeUpdate", values);
+        sails.log("SnapshotSchedule:beforeUpdate:called => ", values);
 
 
         cb();
     },
 
-    afterUpdate: function (values, cb) {
-        sails.log("SnapshotSchedule:afterUpdate", values);
+    afterUpdate: function (record, cb) {
+        sails.log("SnapshotSchedule:afterUpdate:called => ", record);
 
-
-        if(!values.active) {
+        if(!record.active) {
             // Stop cron job
-            Scheduler.remove(values);
+            Scheduler.remove(record);
 
         }else{
             // Start cron job
-            Scheduler.add(values);
-        }
-
-
-        cb();
-    },
-
-
-    afterCreate: function (values, cb) {
-        sails.log("SnapshotSchedule:afterCreate", values);
-
-
-        if(values.active) {
-            // Start cron job
-            Scheduler.add(values);
+            Scheduler.add(record);
         }
 
         cb();
     },
 
-    afterDestroy: function (items, cb) {
-        sails.log("SnapshotSchedule:afterDestroy", items);
 
-        items.forEach(function (item) {
-            Scheduler.remove(item);
-        })
+    afterCreate: function (record, cb) {
+        sails.log("SnapshotSchedule:afterCreate:called => ", record);
+
+        // Start cron job
+        Scheduler.add(record);
+
+        cb();
+    },
+
+    afterDestroy: function (record, cb) {
+        sails.log("SnapshotSchedule:afterDestroy:called => ", record);
+
+        Scheduler.remove(record);
 
         cb();
     }
 });
-
-
-var mongoModel = function () {
-    var obj = _.cloneDeep(defaultModel)
-    delete obj.autoPK
-    delete obj.attributes.id
-    return obj;
-}
-
-
-if(sails.config.models.connection == 'postgres' && process.env.DB_PG_SCHEMA) {
-  defaultModel.meta =  {
-    schemaName: process.env.DB_PG_SCHEMA
-  }
-}
-
-
-module.exports = sails.config.models.connection == 'mongo' ? mongoModel() : defaultModel

@@ -8,8 +8,8 @@
 
   angular.module('frontend.apis')
     .controller('ApiController', [
-      '$scope', '$rootScope', '$state', 'SettingsService', '$log', '_api',
-      function controller($scope, $rootScope, $state, SettingsService, $log, _api) {
+      '$scope', '$state', '_api',
+      function controller($scope, $state, _api) {
 
         $scope.api = _api.data
 

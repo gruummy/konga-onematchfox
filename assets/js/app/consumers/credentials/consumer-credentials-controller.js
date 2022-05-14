@@ -8,10 +8,10 @@
 
   angular.module('frontend.consumers')
     .controller('ConsumerCredentialsController', [
-      '_', '$scope','$rootScope','Semver', '$log', '$state',
+      '_', '$scope', '$rootScope', '$log',
       'ConsumerService', 'MessageService', '$uibModal',
       'DialogService',
-      function controller(_, $scope, $rootScope, Semver, $log, $state,
+      function controller(_, $scope, $rootScope, $log,
                           ConsumerService, MessageService, $uibModal,
                           DialogService) {
 

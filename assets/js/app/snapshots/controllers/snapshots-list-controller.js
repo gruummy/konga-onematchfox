@@ -94,43 +94,47 @@
                         size : 'sm',
                         backdrop: 'static',
                         keyboard: false,
-                        controller: function($scope,$rootScope,$log,$uibModalInstance,SnapshotsService,MessageService,UserService) {
+                        controller: [
+                          '$scope', '$uibModalInstance', 'SnapshotsService',
+                          'MessageService', 'UserService',
+                          function($scope, $uibModalInstance, SnapshotsService,
+                            MessageService, UserService) {
+                              $scope.user = UserService.user()
+                              $scope.node = $scope.user.node;
+                              $scope.snapshot = {
+                                  name : ''
+                              }
+                              $scope.close = function(){
+                                  $uibModalInstance.dismiss()
+                              }
 
-                            $scope.user = UserService.user()
-                            $scope.node = $scope.user.node;
-                            $scope.snapshot = {
-                                name : ''
-                            }
-                            $scope.close = function(){
-                                $uibModalInstance.dismiss()
-                            }
+                              $scope.submit = function() {
 
-                            $scope.submit = function() {
+                                  $scope.error = '';
 
-                                $scope.error = '';
+                                  if(!$scope.snapshot.name) {
+                                      $scope.error = 'Name is required'
+                                      return false;
+                                  }
 
-                                if(!$scope.snapshot.name) {
-                                    $scope.error = 'Name is required'
-                                    return false;
-                                }
+                                  $scope.submitting = true;
+                                  SnapshotsService.snapshot($scope.snapshot.name,$scope.node.id)
+                                    .then(function(response){
+                                        MessageService.success('Snapshot Created!');
+                                        $scope.submitting = false;
 
-                                $scope.submitting = true;
-                                SnapshotsService.snapshot($scope.snapshot.name,$scope.node.id)
-                                  .then(function(response){
-                                      MessageService.success('Snapshot Created!');
+                                        $uibModalInstance.dismiss({
+                                            result : response.data
+                                        });
+                                    }).catch(function(err){
                                       $scope.submitting = false;
-
-                                      $uibModalInstance.dismiss({
-                                          result : response.data
-                                      });
-                                  }).catch(function(err){
-                                    $scope.submitting = false;
-                                    if(err.data && err.data.message) {
-                                        $scope.error = err.data.message;
-                                    }
-                                });
-                            };
-                        }
+                                      if(err.data && err.data.message) {
+                                          $scope.error = err.data.message;
+                                      }
+                                  });
+                              };
+                          }
+                        ]
                     });
 
 
@@ -231,7 +235,7 @@
                         .then(
                             function onSuccess(response) {
                                 $scope.snapshots = response;
-                                $log.debug("Snapshots",$scope.snapshots)
+                                $log.info("Snapshots",$scope.snapshots)
                             }
                         )
                         ;

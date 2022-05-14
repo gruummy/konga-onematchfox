@@ -9,13 +9,12 @@ var HealthCheckEvents = require("../events/api-health-checks")
  * @description :: TODO: You might write a short summary of how this model works and what it represents here.
  * @docs        :: http://sailsjs.org/#!documentation/models
  */
-var defaultModel = _.merge(_.cloneDeep(require('../base/Model')), {
+module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
   tableName : "konga_api_health_checks",
-  autoPK : false,
+  primaryKey: 'id',
   attributes: {
     id : {
-      type: 'integer',
-      primaryKey: true,
+      type: 'number',
       unique: true,
       autoIncrement : true
     },
@@ -49,40 +48,23 @@ var defaultModel = _.merge(_.cloneDeep(require('../base/Model')), {
   },
 
 
-  afterUpdate: function (values, cb) {
+  afterUpdate: function (record, cb) {
 
     sails.log("ApiHealthCheck:afterUpdate:called()")
-    sails.log("ApiHealthCheck:afterUpdate:health_checks",values)
+    sails.log("ApiHealthCheck:afterUpdate:health_checks",record)
 
     // Manage toggle health checks
-    if(values.active) {
+    if(record.active) {
       // Send event to begin health checks for the updated node
       sails.log("ApiHealthCheck:afterUpdate:emit api.health_checks.start")
-      HealthCheckEvents.emit('api.health_checks.start',values);
+      HealthCheckEvents.emit('api.health_checks.start',record);
     }else{
       // Send event to stop health checks for the updated node
       sails.log("ApiHealthCheck:afterUpdate:emit api.health_checks.stop")
-      HealthCheckEvents.emit('api.health_checks.stop',values);
+      HealthCheckEvents.emit('api.health_checks.stop',record);
     }
 
 
     cb()
   },
 });
-
-
-var mongoModel = function() {
-  var obj = _.cloneDeep(defaultModel)
-  delete obj.autoPK
-  delete obj.attributes.id
-  return obj;
-}
-
-if(sails.config.models.connection == 'postgres' && process.env.DB_PG_SCHEMA) {
-  defaultModel.meta =  {
-    schemaName: process.env.DB_PG_SCHEMA
-  }
-}
-
-
-module.exports = sails.config.models.connection == 'mongo' ? mongoModel() : defaultModel

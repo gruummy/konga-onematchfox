@@ -3,9 +3,9 @@
 
   angular.module('frontend.apis')
     .controller('ApisController', [
-      '$scope', '$rootScope', '$log', '$state', 'ApiService', 'ListConfig', 'ApiModel',
+      '$scope', '$rootScope', '$log', 'ApiService', 'ListConfig', 'ApiModel',
       'UserService', '$uibModal', 'DialogService', 'ApiHCModel', 'MessageService',
-      function controller($scope, $rootScope, $log, $state, ApiService, ListConfig, ApiModel,
+      function controller($scope, $rootScope, $log, ApiService, ListConfig, ApiModel,
                           UserService, $uibModal, DialogService, ApiHCModel, MessageService) {
 
         ApiModel.setScope($scope, false, 'items', 'itemCount');

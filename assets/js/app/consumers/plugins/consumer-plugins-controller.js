@@ -8,8 +8,8 @@
 
   angular.module('frontend.consumers')
     .controller('ConsumerPluginsController', [
-      '_', '$scope', '$stateParams', '$log', '$state', '$http', 'BackendConfig', '$uibModal', 'ConsumerService', 'PluginsService', 'MessageService', 'DialogService',
-      function controller(_, $scope, $stateParams, $log, $state, $http, BackendConfig, $uibModal, ConsumerService, PluginsService, MessageService, DialogService) {
+      '_', '$scope', '$stateParams', '$log', '$http', 'BackendConfig', '$uibModal', 'ConsumerService', 'PluginsService', 'DialogService',
+      function controller(_, $scope, $stateParams, $log, $http, BackendConfig, $uibModal, ConsumerService, PluginsService, DialogService) {
 
 
         $scope.onAddPlugin = onAddPlugin;

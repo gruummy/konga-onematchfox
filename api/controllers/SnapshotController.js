@@ -56,7 +56,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
     sails.models.kongnode.findOne({
       id: req.param("node_id")
     }).exec(async (err, node) => {
-      if (err) return res.negotiate(err)
+      if (err) return res.serverError(err)
       if (!node) return res.badRequest({
         message: "Invalid Kong Node"
       })
@@ -64,7 +64,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
         const snapshot = await SnapshotsService.snapshot(req.param('name'), node);
         return res.json(snapshot);
       } catch (e) {
-        return res.negotiate(e)
+        return res.serverError(e)
       }
 
     });
@@ -76,7 +76,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
     sails.models.kongnode.findOne({
       id: req.param("node_id")
     }).exec(function (err, node) {
-      if (err) return res.negotiate(err)
+      if (err) return res.serverError(err)
       if (!node) return res.badRequest({
         message: "Invalid Kong Node"
       })
@@ -100,7 +100,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
     sails.models.snapshot.findOne({
       id: snaphsot_id
     }).exec(async (err, snapshot) => {
-      if (err) return res.negotiate(err)
+      if (err) return res.serverError(err)
       if (!snapshot) res.notFound({
         message: 'Snapshot not found'
       })
@@ -216,7 +216,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
         return res.json(responseData);
       } catch (err) {
         sails.log.error(err);
-        return res.negotiate(err);
+        return res.serverError(err);
       }
     });
   },
@@ -230,7 +230,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
   //   sails.models.snapshot.findOne({
   //     id: snaphsot_id
   //   }).exec(function (err, snapshot) {
-  //     if (err) return res.negotiate(err)
+  //     if (err) return res.serverError(err)
   //     if (!snapshot) res.notFound({
   //       message: 'Snapshot not found'
   //     })
@@ -412,7 +412,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
   //
   //
   //     async.series(fns, function (err, data) {
-  //       if (err) return res.negotiate(err)
+  //       if (err) return res.serverError(err)
   //       return res.ok(responseData);
   //     });
   //
@@ -642,21 +642,21 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
     sails.models.snapshot.findOne({
       id: id
     }).exec(function (err, data) {
-      if (err) return res.negotiate(err)
+      if (err) return res.serverError(err)
       if (!data) return res.notFound()
 
       var location = sails.config.paths.uploads + "snapshot_" + data.id + ".json";
 
       if (fs.existsSync(location)) {
         fileAdapter.read(location).on('error', function (err) {
-          return res.negotiate(err);
+          return res.serverError(err);
         }).pipe(res);
       } else {
         fs.writeFile(location, JSON.stringify(data), 'utf8',
           function (err, file) {
-            if (err) return res.negotiate(err)
+            if (err) return res.serverError(err)
             fileAdapter.read(location).on('error', function (err) {
-              return res.negotiate(err);
+              return res.serverError(err);
             }).pipe(res);
           });
       }

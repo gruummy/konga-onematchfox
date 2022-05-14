@@ -9,13 +9,11 @@
   angular.module('frontend.apis')
     .controller('AddApiPluginModalController', [
       '_', '$scope', '$rootScope', '$log',
-      '$state', 'ApiService', 'MessageService', 'DialogService',
-      'KongPluginsService', 'PluginsService', '$uibModal', '$uibModalInstance',
-      '_api',
+      'ApiService', 'KongPluginsService', 'PluginsService', '$uibModal',
+      '$uibModalInstance', '_api',
       function controller(_, $scope, $rootScope, $log,
-                          $state, ApiService, MessageService, DialogService,
-                          KongPluginsService, PluginsService, $uibModal, $uibModalInstance,
-                          _api) {
+                          ApiService, KongPluginsService, PluginsService,
+                          $uibModal, $uibModalInstance, _api) {
 
 
         var pluginOptions = new KongPluginsService().pluginOptions()

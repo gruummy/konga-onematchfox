@@ -41,7 +41,7 @@
 
                         UserModel
                             .update(UserService.user().id, {
-                                node : node
+                                node: node.id
                             })
                             .then(
                                 function onSuccess(res) {

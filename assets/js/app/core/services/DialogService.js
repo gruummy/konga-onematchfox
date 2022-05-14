@@ -38,14 +38,17 @@
             '<button class="btn btn-link" data-ng-click="decline()">' + buttonTexts[0] + '</button>' +
             '<button class="btn btn-success btn-link" data-ng-click="accept()">' + buttonTexts[1] + '</button>' +
             '</div>',
-            controller: function($scope,$uibModalInstance){
-              $scope.accept =  function() {
-                $uibModalInstance.dismiss('accept')
-              }
-              $scope.decline =  function(){
-                $uibModalInstance.dismiss('decline')
-              }
-            },
+            controller: [
+              '$scope', '$uibModalInstance',
+              function($scope, $uibModalInstance){
+                $scope.accept =  function() {
+                  $uibModalInstance.dismiss('accept')
+                }
+                $scope.decline =  function(){
+                  $uibModalInstance.dismiss('decline')
+                }
+              },
+            ],
             size: 'sm'
           });
 
@@ -108,16 +111,19 @@
               '<button class="btn btn-link" data-ng-click="decline()">CANCEL</button>' +
               '<button class="btn btn-success btn-link" data-ng-click="accept()">OK</button>' +
               '</div>',
-            controller: function($scope,$uibModalInstance){
-              $scope.data = '';
-              $scope.accept =  function() {
-                if(!$scope.data) return false;
-                $uibModalInstance.close($scope.data)
+            controller: [
+                '$scope', '$uibModalInstance',
+                function($scope, $uibModalInstance) {
+                $scope.data = '';
+                $scope.accept =  function() {
+                  if(!$scope.data) return false;
+                  $uibModalInstance.close($scope.data)
+                }
+                $scope.decline =  function(){
+                  $uibModalInstance.dismiss('decline')
+                }
               }
-              $scope.decline =  function(){
-                $uibModalInstance.dismiss('decline')
-              }
-            },
+            ],
             size: 'sm'
           });
 
@@ -128,7 +134,7 @@
           });
 
         };
-        
+
         return service;
       }
     ])

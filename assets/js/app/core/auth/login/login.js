@@ -38,10 +38,8 @@
             }
         ])
         .controller('LoginController', [
-            '$scope', '$state', '$stateParams',
-            'AuthService', 'FocusOnService', 'MessageService',
-            function controller($scope, $state, $stateParams,
-                                AuthService, FocusOnService, MessageService) {
+            '$scope', '$state', 'AuthService', 'FocusOnService',
+            function controller($scope, $state, AuthService, FocusOnService) {
 
 
                 // Scope function to perform actual login request to server

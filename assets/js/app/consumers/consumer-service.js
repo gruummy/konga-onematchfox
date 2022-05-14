@@ -8,8 +8,8 @@
 
   angular.module('frontend.consumers')
     .service('ConsumerService', [
-      '$log', '$state', '$http', 'BackendConfig',
-      function ($log, $state, $http, BackendConfig) {
+      '$http', 'BackendConfig',
+      function ($http, BackendConfig) {
 
         function clean(obj) {
           // Delete empty keys

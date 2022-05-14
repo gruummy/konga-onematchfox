@@ -34,13 +34,9 @@
       }
     ])
     .controller('ErrorController', [
-          '$scope', '$state',
-          '_',
-          '_error',
+          '$scope', '$state', '_', '_error',
           function controller(
-              $scope, $state,
-              _,
-              _error
+              $scope, $state, _, _error
           ) {
               if (_.isUndefined(_error)) {
                   return $state.go('auth.login');

@@ -10,8 +10,6 @@ var _ = require('lodash');
  */
 module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
 
-
-
     subscribe: function(req, res) {
 
         if (!req.isSocket) {
@@ -37,11 +35,10 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
         delete user.passports
         delete user.password_confirmation
 
-
         sails.models.user
             .update({id : req.param('id')},user)
             .exec(function(err,updated){
-                if(err) return res.negotiate(err);
+                if(err) return res.serverError(err);
 
                 var user = updated[0];
 
@@ -53,7 +50,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
                     sails.models.kongnode
                         .findOne({id : user.node})
                         .exec(function(err,node){
-                            if(err) return res.negotiate(err)
+                            if(err) return res.serverError(err)
                             user.node = node;
                             sails.sockets.blast('user.' + user.id + '.updated', user);
                         })
@@ -61,13 +58,12 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
                     sails.sockets.blast('user.' + user.id + '.updated', user);
                 }
 
-
                 if(!passports) return res.json(user)
 
                 sails.models.passport
                     .update({user:req.param('id')},{password:passports.password})
                     .exec(function(err,updatedPassport){
-                        if(err) return res.negotiate(err);
+                        if(err) return res.serverError(err);
                         return  res.json(user)
                     })
 

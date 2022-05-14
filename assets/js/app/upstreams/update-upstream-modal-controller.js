@@ -8,13 +8,12 @@
 
   angular.module('frontend.upstreams')
     .controller('UpdateUpstreamModalController', [
-      '$scope', '$rootScope','$log', '$state','ApiService','SettingsService',
-        '$uibModalInstance','Upstream','MessageService','_item',
-      function controller($scope,$rootScope, $log, $state, ApiService, SettingsService,
-                          $uibModalInstance, Upstream, MessageService,_item ) {
+      '$scope', '$rootScope', '$log', '$uibModalInstance','Upstream',
+      'MessageService', '_item',
+      function controller($scope, $rootScope, $log, $uibModalInstance, Upstream,
+        MessageService,_item ) {
 
           $scope.upstream = _item
-
 
           $scope.close = function() {
               $uibModalInstance.dismiss()

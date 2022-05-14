@@ -6,13 +6,14 @@ networks:
 
 services:
 
-  konga: 
+  konga:
     image: onematchfox/konga
     build:
       context: .
     networks:
       - kong-net
     depends_on:
+      - kong
       - kong-database
     ports:
       - "1337:1337"
@@ -21,10 +22,11 @@ services:
       KONGA_SEED_KONG_NODE_DATA_SOURCE_FILE: /etc/conf/konga/kong_node.data
       KONGA_SEED_USER_DATA_SOURCE_FILE: /etc/conf/konga/konga_user.data
       # Use Postgres DB for storage
-      # DB_ADAPTER: postgres
-      # DB_HOST: kong-database
-      # DB_USER: kong
-      # DB_PASSWORD: kong
+      DB_ADAPTER: postgres
+      DB_HOST: kong-database
+      DB_USER: kong
+      DB_PASSWORD: kong
+      # NODE_ENV: production
     volumes:
       - "./examples:/etc/conf/konga"
 
@@ -32,7 +34,7 @@ services:
   # Postgres: The database used by Kong
   #######################################
   kong-database:
-    image: postgres:11.8
+    image: postgres:13.6
     restart: always
     networks:
       - kong-net
@@ -82,6 +84,7 @@ services:
       KONG_PROXY_LISTEN_SSL: 0.0.0.0:8443
       KONG_ADMIN_LISTEN: 0.0.0.0:8001
     depends_on:
+      - kong-migration
       - kong-database
     healthcheck:
       test: ["CMD", "curl", "-f", "http://kong:8001"]

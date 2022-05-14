@@ -1,153 +1,64 @@
-'use strict';
-
-var _ = require("lodash");
-var async = require("async");
-
 /**
- * Default model configuration
- * (sails.config.models)
- *
- * Unless you override them, the following properties will be included
- * in each of your models.
- *
- * For more info on Sails models, see:
- * http://sailsjs.org/#/documentation/concepts/ORM
+ * THIS FILE WAS ADDED AUTOMATICALLY by the Sails 1.0 app migration tool.
+ * IT SHOULD BE MERGED into your existing config/models.js file as soon as possible.
  */
+
 module.exports.models = {
-    /***************************************************************************
-     *                                                                          *
-     * Your app's default connection. i.e. the name of one of your app's        *
-     * connections (see `config/connections.js`)                                *
-     *                                                                          *
-     ***************************************************************************/
-    connection: process.env.DB_ADAPTER || 'localDiskDb',
-    migrate: 'alter',
 
-    updateOrCreate: function(criteria, values, cb){
-        var self = this; // reference for use by callbacks
-        // If no values were specified, use criteria
-        if (!values) values = criteria.where ? criteria.where : criteria;
+  // These settings make the .update(), .create() and .createEach()
+  // work like they did in 0.12, by returning records in the callback.
+  // This is pretty inefficient, so if you don't _always_ need this feature, you
+  // should turn these off and instead chain `.meta({fetch: true})` onto the
+  // individual calls where you _do_ need records returned.
+  fetchRecordsOnUpdate: true,
+  fetchRecordsOnCreate: true,
+  fetchRecordsOnCreateEach: true,
 
-        this.findOne(criteria, function (err, result){
-            if(err) return cb(err, false);
+  // Fetching records on destroy was experimental, but if you were using it,
+  // uncomment the next line.
+  // fetchRecordsOnDestroy: true,
 
-            if(result){
-                self.update(criteria, values, cb);
-            }else{
-                self.create(values, cb);
-            }
-        });
-    },
+  // The former `connection` model setting is now `datastore`.  This sets the datastore
+  // that models will use, unless overridden directly in the model file in `api/models`.
+  // It defaults to a datastore called `default`, which (unless otherwise configured in
+  // the `config/datastores.js` file) uses the built-in `sails-disk` adapter.
+  datastore: 'default',
 
-    /**
-     * This method adds records to the database
-     *
-     * To use add a variable 'seedData' in your model and call the
-     * method in the bootstrap.js file
-     */
-    seed: function (callback) {
-        var self = this;
-        var modelName = self.adapter.identity.charAt(0).toUpperCase() + self.adapter.identity.slice(1);
-        if (!self.seedData) {
-            sails.log.debug('No data available to seed ' + modelName);
-            callback();
-            return;
-        }
-        self.count().exec(function (err, count) {
+  // These attributes will be added to all of your models.  When you create a new Sails 1.0
+  // app with "sails new", a similar configuration will be generated for you.
+  attributes: {
+    // In Sails 1.0, the `autoCreatedAt` and `autoUpdatedAt` model settings
+    // have been removed.  Instead, you choose which attributes (if any) to use as
+    // timestamps.  By default, "sails new" will generate these two attributes as numbers,
+    // giving you the most flexibility.  But for compatibility with your existing project,
+    // we'll define them as strings.
+    createdAt: { type: 'string', autoCreatedAt: true, },
+    updatedAt: { type: 'string', autoUpdatedAt: true, },
+    // In Sails 1.0, the primary key field is no longer created for you, and `autoPK` is
+    // not a valid model option.  Instead, you define it yourself and tell Sails which
+    // attribute to use as the primary key by setting the `primaryKey` setting on the model.
+    // That setting defaults to `id`.
+    id: { type: 'number', autoIncrement: true, }
+  },
 
-            if(err) {
-                sails.log.error("Failed to seed " + modelName, err);
-                return callback();
-            }
+  migrate: 'alter',
 
-            if(count === 0) {
-                sails.log.debug('Seeding ' + modelName + '...');
-                if (self.seedData instanceof Array) {
-                    self.seedArray(callback);
-                } else {
-                    self.seedObject(callback);
-                }
-            }else{
-                if(modelName === 'Emailtransport') {
-                    // Update records
-                    self.updateRecords(callback);
-                }else{
-                    sails.log.debug(modelName + ' had models, so no seed needed');
-                    return callback();
-                }
-            }
-        });
-    },
+  updateOrCreate: async function(criteria, values, cb){
 
-    updateRecords : function (callback) {
-        var self = this;
-        var modelName = self.adapter.identity.charAt(0).toUpperCase() + self.adapter.identity.slice(1);
-        self.find({}).exec(function (err, results) {
-            if (err) {
-                sails.log.debug(err);
-                callback();
-            } else {
-
-
-
-                var data = [];
-
-                self.seedData.forEach(function (seed) {
-
-                    const updateItem = _.find(results, (item) => {
-                        return item.name === seed.name;
-                    })
-
-                    if(updateItem) data.push(_.merge(seed, updateItem));
-                })
-
-                var fns = [];
-
-                data.forEach(function (item) {
-                    fns.push(function(cb){
-                        self.update({
-                            id :item.id
-                        },_.omit(item, ["id"])).exec(cb)
-                    })
-                })
-
-                async.series(fns,function (err,data) {
-                    if (err) {
-                        sails.log.debug(err);
-                        callback();
-                    }else{
-                        sails.log.debug(modelName + ' seeds updated');
-                        callback();
-                    }
-                })
-            }
-        });
-    },
-
-    seedArray: function (callback) {
-        var self = this;
-        var modelName = self.adapter.identity.charAt(0).toUpperCase() + self.adapter.identity.slice(1);
-        self.createEach(self.seedData).exec(function (err, results) {
-            if (err) {
-                sails.log.debug(err);
-                callback();
-            } else {
-                sails.log.debug(modelName + ' seed planted');
-                callback();
-            }
-        });
-    },
-    seedObject: function (callback) {
-        var self = this;
-        var modelName = self.adapter.identity.charAt(0).toUpperCase() + self.adapter.identity.slice(1);
-        self.create(self.seedData).exec(function (err, results) {
-            if (err) {
-                sails.log.debug(err);
-                callback();
-            } else {
-                sails.log.debug(modelName + ' seed planted');
-                callback();
-            }
-        });
+    // If no values were specified, use criteria
+    if (!values) {
+        values = criteria.where ? criteria.where : criteria;
     }
+
+    try {
+        var result = await this.find(criteria).limit(1);
+        if (result && result.length > 0) {
+            this.update(criteria, values, cb);
+        } else {
+            this.create(values, cb);
+        }
+    } catch (err) {
+        return cb(err, false);
+    }
+  },
 };

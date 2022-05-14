@@ -9,6 +9,7 @@
           // Initialize user model
           $scope.user = {
               username : '',
+              email: '',
               firstName : '',
               lastName : '',
               admin : false,

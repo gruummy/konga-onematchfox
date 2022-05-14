@@ -1,12 +1,6 @@
-
-
 var userEvents = require("../events/user-events")
 
-
-
 /**
- * load-db.js
- *
  * This file contains a custom hook, that will be run after sails.js orm hook is loaded. Purpose of this hook is to
  * check that database contains necessary initial data for application.
  */
@@ -20,7 +14,6 @@ module.exports = function hook(sails) {
     process: function process(next) {
 
         sails.log("Hook:user_events_hook:process() called")
-
 
         userEvents.addListener('user.signUp', function(data){
             sails.log("Hook:user_events_hook:on:user.signUp",data)
