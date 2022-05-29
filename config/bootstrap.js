@@ -90,59 +90,59 @@ module.exports.bootstrap = function bootstrap(next) {
     ], next);
 };
 
-async function seedUsers(cb) {
-  let seedData = getUserSeedData().map(function (orig) {
-    return {
-      "username": orig.username,
-      "email": orig.email,
-      "firstName": orig.firstName,
-      "lastName": orig.lastName,
-      "admin": orig.admin,
-      "active": orig.active
-    }
-  });
+function seedUsers(cb) {
+    let seedData = getUserSeedData().map(function (orig) {
+      return {
+        "username": orig.username,
+        "email": orig.email,
+        "firstName": orig.firstName,
+        "lastName": orig.lastName,
+        "admin": orig.admin,
+        "active": orig.active
+      }
+    });
 
-  await seed("user", seedData, cb)
+    seed("user", seedData, cb)
 }
 
-async function seedPassports(cb) {
-  let seedDataWithPasswords = getUserSeedData().filter(function(user) {
-    return user.password != 'undefined'
-  });
-  async.each(seedDataWithPasswords, function(userSeed, callback) {
-    sails.models.user
-      .findOne({username: userSeed.username}).populate('passports')
-      .exec(function (err, user) {
-        if (err) return callback(err)
+function seedPassports(cb) {
+    let seedDataWithPasswords = getUserSeedData().filter(function(user) {
+      return user.password != 'undefined'
+    });
+    async.each(seedDataWithPasswords, function(userSeed, callback) {
+      sails.models.user
+        .findOne({username: userSeed.username}).populate('passports')
+        .exec(function (err, user) {
+          if (err) return callback(err)
 
-        var passports = user.passports.filter(function(passport) {
-          return passport.protocol === "local";
-        })
+          var passports = user.passports.filter(function(passport) {
+            return passport.protocol === "local";
+          })
 
-        if (passports.length === 0) {
-          sails.models.passport
-            .create({
-                protocol: "local",
-                password : userSeed.password,
-                user : user.id
-            }).exec(function(err) {
+          if (passports.length === 0) {
+            sails.models.passport
+              .create({
+                  protocol: "local",
+                  password : userSeed.password,
+                  user : user.id
+              }).exec(function(err) {
+                  return callback(err)
+              })
+          } else {
+            sails.models.passport
+              .updateOne({ id: passports[0].id })
+              .set({ password: userSeed.password })
+              .exec(function(err) {
                 return callback(err)
-            })
-        } else {
-          sails.models.passport
-            .updateOne({ id: passports[0].id })
-            .set({ password: userSeed.password })
-            .exec(function(err) {
-              return callback(err)
-            });
-        }
-      })
-  }, err => {
-    return cb(err);
-  });
+              });
+          }
+        })
+    }, err => {
+      return cb(err);
+    });
 }
 
-async function seedKongNodes(cb) {
+function seedKongNodes(cb) {
     let seedData = getSeedData('KONGA_SEED_KONG_NODE_DATA_SOURCE_FILE', 'kong_node').map(function (orig) {
         var auth = (orig => {
         switch (orig.type) {
@@ -171,12 +171,12 @@ async function seedKongNodes(cb) {
         }, auth(orig))
     })
 
-    await seed("kongnode", seedData, cb);
+    seed("kongnode", seedData, cb);
 }
 
-async function seedEmailTransport(cb) {
+function seedEmailTransport(cb) {
     let seedData = sails.models.emailtransport.seedData;
-    await seed("emailtransport", seedData, cb);
+    seed("emailtransport", seedData, cb);
 }
 
 /**

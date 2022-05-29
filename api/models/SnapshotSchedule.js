@@ -32,6 +32,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
         lastRunAt : {
             type : 'string',
             columnType: 'date',
+            allowNull: true
         }
     },
 

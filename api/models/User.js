@@ -1,7 +1,6 @@
 'use strict';
 
 var _ = require('lodash');
-var async = require('async');
 
 /**
  * User.js
@@ -76,18 +75,9 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
 
     sails.log("User:afterDestroy:called => ", record);
 
-
-    var fns = [];
-
-    fns.push(function (callback) {
-      // Delete passports
-      // TODO: Does this actually work now? Are the passports associated with
-      // a user or should we rather delete them based on user.passports?
-      sails.models.passport.destroy({user: record.id})
-        .exec(callback)
-    })
-
-    async.series(fns, cb);
+    // Delete passports
+    sails.models.passport.destroy({user: record.id})
+      .exec(cb)
 
   },
 });
