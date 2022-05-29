@@ -26,6 +26,9 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
         // Remove integrations from public json
         delete _settings.data.integrations;
 
+        // Remove `users`
+        delete _settings.data.user_permissions.users;
+
         // Store settings in memory
         sails.KONGA_CONFIG = settings[0].data || {}
         return res.json(settings[0] ? settings[0] : {})

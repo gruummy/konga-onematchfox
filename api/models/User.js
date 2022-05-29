@@ -20,23 +20,28 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
       unique: true,
       autoIncrement: true
     },
+
     username: {
       type: 'string',
       unique: true,
       required: true
     },
+
     email: {
       type: 'string',
       unique: true,
       required: true
       // isEmail: true, // TODO
     },
+
     firstName: {
       type: 'string'
     },
+
     lastName: {
       type: 'string'
     },
+
     admin: {
       type: 'boolean',
       defaultsTo: false

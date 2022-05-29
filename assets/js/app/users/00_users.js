@@ -28,10 +28,14 @@
                                     _items: [
                                         'ListConfig',
                                         'UserModel',
+                                        'AuthService',
                                         function resolve(
                                             ListConfig,
-                                            UserModel
+                                            UserModel,
+                                            AuthService
                                         ) {
+                                            if (!AuthService.isAdmin()) return;
+
                                             var config = ListConfig.getConfig();
 
                                             var parameters = {
@@ -45,7 +49,9 @@
                                     ],
                                     _count: [
                                         'UserModel',
-                                        function resolve(UserModel) {
+                                        'AuthService',
+                                        function resolve(UserModel, AuthService) {
+                                            if (!AuthService.isAdmin()) return 1;
                                             return UserModel.count();
                                         }
                                     ]

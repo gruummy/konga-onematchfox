@@ -61,12 +61,9 @@ module.exports.policies = {
 
   // User controller
   UserController: {
-    '*': ['authenticated'],
-    'count': ['authenticated'],
-    'find': ['authenticated'],
-    'findOne': ['authenticated'],
+    '*': ['authenticated', 'adminOrSelf'],
     'create': ['authenticated', 'isAdmin', 'addDataCreate', 'createUser'],
-    'update': ['authenticated', 'addDataUpdate', 'updateUser'],
+    'update': ['authenticated', 'adminOrSelf', 'addDataUpdate', 'updateUser'],
     'destroy': ['authenticated', 'isAdmin', 'deleteUser'],
     'add': ['authenticated', 'isAdmin'],
     'remove': ['authenticated', 'isAdmin']

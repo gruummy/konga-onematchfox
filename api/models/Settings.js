@@ -114,12 +114,6 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
             read: true,
             update: false,
             delete: false
-          },
-          users: {
-            create: false,
-            read: true,
-            update: false,
-            delete: false
           }
         }
       }

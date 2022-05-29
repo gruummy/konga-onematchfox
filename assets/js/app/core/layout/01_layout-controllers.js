@@ -268,15 +268,6 @@
             icon: 'mdi-directions-fork',
             access: AccessLevels.user
           },
-          // {
-          //   state: 'apis',
-          //   show: function () {
-          //     return AuthService.hasPermission('apis', 'read')  && $rootScope.isGatewayVersionSmaller('1.0.0-rc1')
-          //   },
-          //   title: 'APIs <small>(deprecated)</small>',
-          //   icon: 'mdi-cloud-outline',
-          //   access: AccessLevels.user
-          // },
           {
             state: 'consumers',
             show: function () {
@@ -316,7 +307,7 @@
           {
             title: 'Application',
             show: function () {
-              return AuthService.hasPermission('users', 'read') || AuthService.hasPermission('connections', 'read');
+              return AuthService.hasPermission('connections', 'read');
             },
             access: AccessLevels.user
           },
@@ -325,10 +316,10 @@
             icon: 'mdi-account-multiple-outline',
             show: function () {
               if(window.no_auth) return false;
-              return AuthService.isAuthenticated() && AuthService.hasPermission('users', 'read');
+              return AuthService.authorize(AccessLevels.admin);
             },
             title: 'Users',
-            access: AccessLevels.anon
+            access: AccessLevels.admin
           },
           {
             state: 'connections',

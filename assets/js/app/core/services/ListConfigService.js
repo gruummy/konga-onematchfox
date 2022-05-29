@@ -444,7 +444,7 @@
             },
             {
               title: '',
-              hide: !AuthService.hasPermission('users', 'delete'),
+              hide: !AuthService.isAdmin(),
               column: '',
               width: 1
             },

@@ -6,8 +6,8 @@
      */
     angular.module('frontend.users')
         .service('UserModel', [
-            'DataModel','DataService','$q','$log','$http',
-            function(DataModel,DataService,$q,$log,$http) {
+            'DataModel', '$http',
+            function(DataModel, $http) {
 
                 var model = new DataModel('user');
 
