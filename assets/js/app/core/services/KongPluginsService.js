@@ -111,7 +111,7 @@
                     description: "Add an SSL certificate for an underlying service"
                   },
                   "ip-restriction": {
-                    description: "Whitelist or blacklist IPs that can make requests"
+                    description: "Allow or deny IPs that can make requests to your Services"
                   },
                   "bot-detection": {
                     hideIfNotInConsumerContext: true,
@@ -328,22 +328,22 @@
             },
             "bot-detection": {
               'meta': {
-                description: 'Protects your API from most common bots and has the capability of whitelisting and blacklisting custom clients.'
+                description: 'Protects a Service or a Route from most common bots and has the capability of allowing and denying custom clients.'
               },
-              'whitelist': {
+              'allow': {
                 type: 'text',
                 value: null,
-                help: 'A comma separated array of regular expressions that should be whitelisted. The regular expressions will be checked against the User-Agent header.'
+                help: 'An array of regular expressions that should be allowed. The regular expressions will be checked against the User-Agent header.'
               },
-              'blacklist': {
+              'deny': {
                 type: 'text',
                 value: null,
-                help: 'A comma separated array of regular expressions that should be blacklisted. The regular expressions will be checked against the User-Agent header.'
+                help: 'An array of regular expressions that should be denied. The regular expressions will be checked against the User-Agent header.'
               },
             },
             "ip-restriction": {
               meta: {
-                description: 'Restrict access to an API by either whitelisting or blacklisting IP addresses. Single IPs, multiple IPs or ranges in <a href="https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing#CIDR_notation">CIDR notation</a> like <code>10.10.10.0/24</code> can be used.'
+                description: 'Restrict access to a Service or a Route by either allowing or denying IP addresses. Single IPs, multiple IPs or ranges in <a href="https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing#CIDR_notation">CIDR notation</a> like <code class="language-plaintext highlighter-rouge">10.10.10.0/24</code> can be used. The plugin supports IPv4 and IPv6 addresses.'
               },
               'consumer_id': {
                 displayName: "Apply to",
@@ -354,15 +354,15 @@
                 'so that the system can identify the user making the request.' +
                 ' If left blank, the plugin will be applied to all consumers.'
               },
-              'whitelist': {
+              'allow': {
                 type: 'text',
                 value: '',
-                help: 'Comma separated list of IPs or CIDR ranges to whitelist. At least one between whitelist or blacklist must be specified.'
+                help: 'List of IPs or CIDR ranges to allow. One of config.allow or config.deny must be specified.'
               },
-              'blacklist': {
+              'deny': {
                 type: 'text',
                 value: '',
-                help: 'Comma separated list of IPs or CIDR ranges to blacklist. At least one between whitelist or blacklist must be specified.'
+                help: 'List of IPs or CIDR ranges to deny. One of config.allow or config.deny must be specified.'
               },
             },
             "cors": {
@@ -406,17 +406,17 @@
             },
             "acl": {
               meta: {
-                description: 'Restrict access to an API by whitelisting or blacklisting consumers using arbitrary ACL group names. This plugin requires an <strong>authentication plugin</strong> to have been already enabled on the API.'
+                description: 'Restrict access to a Service or a Route by adding Consumers to allowed or denied lists using arbitrary ACL groups. This plugin requires an authentication plugin (such as Basic Authentication, Key Authentication, OAuth 2.0, and OpenID Connect) to have been already enabled on the Service or Route.'
               },
-              'whitelist': {
+              'allow': {
                 type: 'text',
                 value: '',
-                help: 'Comma separated list of arbitrary group names that are allowed to consume the API. At least one between whitelist or blacklist must be specified.'
+                help: 'Arbitrary group names that are allowed to consume the Service or Route. One of config.allow or config.deny must be specified.'
               },
               'blacklist': {
                 type: 'text',
                 value: '',
-                help: 'Comma separated list of arbitrary group names that are not allowed to consume the API. At least one between whitelist or blacklist must be specified.'
+                help: 'Arbitrary group names that are not allowed to consume the Service or Route. One of config.allow or config.deny must be specified.'
               }
             },
             "ldap-auth": {

@@ -64,15 +64,15 @@ var KongConsumersController = {
           })
 
 
-          // Gather apis with access control restrictions whitelisting at least one of the consumer's groups.
-          var whitelisted = _.filter(apis, function (api) {
-            return api.acl && _.intersection(api.acl.config.whitelist, consumerGroups).length > 0;
+          // Gather apis with access control restrictions allowing at least one of the consumer's groups.
+          var allowed = _.filter(apis, function (api) {
+            return api.acl && _.intersection(api.acl.config.allow, consumerGroups).length > 0;
           });
 
 
           return res.json({
-            total: open.length + whitelisted.length,
-            data: open.concat(whitelisted)
+            total: open.length + allowed.length,
+            data: open.concat(allowed)
           });
         });
       });
@@ -187,30 +187,30 @@ var KongConsumersController = {
       sails.log("KongConsumersController:services:matchingAuths", _.map(matchingAuths, item => item.name))
       sails.log("***********************************************")
 
-      // Gather services with access control restrictions whitelisting at least one of the consumer's groups.
-      let whitelisted = _.filter(services,function (service) {
-        return service.acl && _.intersection(service.acl.config.whitelist,consumerGroups).length > 0;
+      // Gather services with access control restrictions allowing at least one of the consumer's groups.
+      let allowed = _.filter(services,function (service) {
+        return service.acl && _.intersection(service.acl.config.allow,consumerGroups).length > 0;
       });
       sails.log("***********************************************")
-      sails.log("KongConsumersController:services:whitelisted", _.map(whitelisted, item => item.name))
+      sails.log("KongConsumersController:services:allowed", _.map(allowed, item => item.name))
       sails.log("***********************************************")
 
 
       // Gather services with no authentication plugins
-      // & access control restrictions whitelisting at least one of the consumer's groups.
-      let whitelistedNoAuth = _.filter(services,function (service) {
+      // & access control restrictions allowing at least one of the consumer's groups.
+      let allowedNoAuth = _.filter(services,function (service) {
         return service.acl
-          && _.intersection(service.acl.config.whitelist,consumerGroups).length > 0
+          && _.intersection(service.acl.config.allow,consumerGroups).length > 0
           && (!service.auths || !service.auths.length);
       });
       sails.log("***********************************************")
-      sails.log("KongConsumersController:services:whitelistedNoAuth", _.map(whitelistedNoAuth, item => item.name))
+      sails.log("KongConsumersController:services:allowedNoAuth", _.map(allowedNoAuth, item => item.name))
       sails.log("***********************************************")
 
 
       // Get the services the consumer can access based on ACL and authentication plugins
-      let eligible = matchingAuths.length && whitelisted.length ? _.intersection(matchingAuths, whitelisted) : matchingAuths.concat(whitelisted);
-      eligible = _.union(eligible.concat(whitelistedNoAuth)); // At the end, add the whitelistedNoAuth services that escape the above `intersection`
+      let eligible = matchingAuths.length && allowed.length ? _.intersection(matchingAuths, allowed) : matchingAuths.concat(allowed);
+      eligible = _.union(eligible.concat(allowedNoAuth)); // At the end, add the allowedNoAuth services that escape the above `intersection`
       sails.log("***********************************************")
       sails.log("KongConsumersController:services:eligible", _.map(eligible, item => item.name))
       sails.log("***********************************************")
@@ -354,12 +354,12 @@ var KongConsumersController = {
         });
 
 
-        // Gather apis with access control restrictions whitelisting at least one of the consumer's groups.
-        let whitelisted = _.filter(routes,function (route) {
-          return route.acl && _.intersection(route.acl.config.whitelist,consumerGroups).length > 0;
+        // Gather apis with access control restrictions allowing at least one of the consumer's groups.
+        let allowed = _.filter(routes,function (route) {
+          return route.acl && _.intersection(route.acl.config.allow,consumerGroups).length > 0;
         });
 
-        let eligible = matchingAuths.length && whitelisted.length ? _.intersection(matchingAuths, whitelisted) : matchingAuths.concat(whitelisted);
+        let eligible = matchingAuths.length && allowed.length ? _.intersection(matchingAuths, allowed) : matchingAuths.concat(allowed);
 
         return res.json({
           total : open.length + eligible.length,

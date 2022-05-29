@@ -56,20 +56,20 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
     authenticationPlugins = _.map(authenticationPlugins, item => item.name);
     sails.log("authenticationPlugins",authenticationPlugins);
 
-    let whiteListedGroups = routeAclPlugin ? routeAclPlugin.config.whitelist || [] : [];
-    let blackListedGroups = routeAclPlugin ? routeAclPlugin.config.blacklist || [] : [];
+    let allowedGroups = routeAclPlugin ? routeAclPlugin.config.allow || [] : [];
+    let deniedGroups = routeAclPlugin ? routeAclPlugin.config.deny || [] : [];
 
     // ACL
-    sails.log("whiteListedGroups",whiteListedGroups)
-    sails.log("blackListedGroups",blackListedGroups)
+    sails.log("allowedGroups",allowedGroups)
+    sails.log("deniedGroups",deniedGroups)
 
-    // We need to retrieve all acls and filter the accessible ones based on the whitelisted and blacklisted groups
+    // We need to retrieve all acls and filter the accessible ones based on the allowed and denied groups
     let acls = await KongService.fetch(`/acls`, req);
 
     sails.log("acls",acls);
 
     let filteredAcls = _.filter(acls.data, item => {
-      return whiteListedGroups.indexOf(item.group) > -1 && blackListedGroups.indexOf(item.group) === -1;
+      return allowedGroups.indexOf(item.group) > -1 && deniedGroups.indexOf(item.group) === -1;
     });
 
     sails.log("filteredAcls", filteredAcls);
@@ -180,4 +180,3 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
   }
 
 });
-

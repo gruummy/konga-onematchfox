@@ -361,22 +361,22 @@ var KongService = {
     });
 
 
-    // Gather routes with access control restrictions whitelisting at least one of the consumer's groups.
-    let whitelisted = _.filter(routes,function (route) {
-      return route.acl && _.intersection(route.acl.config.whitelist,consumerGroups).length > 0;
+    // Gather routes with access control restrictions allowing at least one of the consumer's groups.
+    let allowed = _.filter(routes,function (route) {
+      return route.acl && _.intersection(route.acl.config.allow,consumerGroups).length > 0;
     });
 
     // Gather routes  with no authentication plugins
-    // & access control restrictions whitelisting at least one of the consumer's groups.
-    let whitelistedNoAuth = _.filter(routes,function (route) {
+    // & access control restrictions allowing at least one of the consumer's groups.
+    let allowedNoAuth = _.filter(routes,function (route) {
       return route.acl
-        && _.intersection(route.acl.config.whitelist,consumerGroups).length > 0
+        && _.intersection(route.acl.config.allow,consumerGroups).length > 0
         && (!route.auths || !route.auths.length);
     });
 
     // Gather routes with no access control restrictions whatsoever
-    let eligible = matchingAuths.length && whitelisted.length ? _.intersection(matchingAuths, whitelisted) : matchingAuths.concat(whitelisted);
-    eligible = eligible.concat(whitelistedNoAuth);
+    let eligible = matchingAuths.length && allowed.length ? _.intersection(matchingAuths, allowed) : matchingAuths.concat(allowed);
+    eligible = eligible.concat(allowedNoAuth);
 
     return {
       total : open.length + eligible.length,

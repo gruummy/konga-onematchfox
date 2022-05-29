@@ -74,18 +74,18 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
 
     // This service is Access Controlled by ACL plugin
 
-    let whiteListedGroups = serviceAclPlugin ? serviceAclPlugin.config.whitelist || [] : [];
-    let blackListedGroups = serviceAclPlugin ? serviceAclPlugin.config.blacklist || [] : [];
+    let allowedGroups = serviceAclPlugin ? serviceAclPlugin.config.allow || [] : [];
+    let deniedGroups = serviceAclPlugin ? serviceAclPlugin.config.deny || [] : [];
 
     // ACL
-    sails.log("whiteListedGroups",whiteListedGroups)
-    sails.log("blackListedGroups",blackListedGroups)
+    sails.log("allowedGroups",allowedGroups)
+    sails.log("deniedGroups",deniedGroups)
 
-    // We need to retrieve all acls and filter the accessible ones based on the whitelisted and blacklisted groups
+    // We need to retrieve all acls and filter the accessible ones based on the allowed and denied groups
     let acls = await KongService.fetch(`/acls`, req);
 
     let filteredAcls = _.filter(acls.data, item => {
-      return whiteListedGroups.indexOf(item.group) > -1 && blackListedGroups.indexOf(item.group) === -1;
+      return allowedGroups.indexOf(item.group) > -1 && deniedGroups.indexOf(item.group) === -1;
     });
     sails.log("filteredAcls", filteredAcls);
 
@@ -191,4 +191,3 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
   }
 
 });
-
