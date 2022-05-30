@@ -30,7 +30,7 @@ module.exports = {
         sails.models.settings.find().limit(1)
             .exec(function(err,settings){
                 if(err) return cb(err)
-                sails.log("helath_checks:createTransporter:settings =>",settings)
+                sails.log("health_checks:createTransporter:settings =>",settings)
                 if(!settings.length || !settings[0].data ) return cb()
 
                 sails.models.emailtransport.findOne({

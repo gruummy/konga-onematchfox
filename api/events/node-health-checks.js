@@ -188,7 +188,7 @@ module.exports = {
         sails.models.settings.find().limit(1)
             .exec(function(err,settings) {
                 if (err) return cb(err)
-                sails.log("helath_checks:settings =>", settings)
+                sails.log("health_checks:settings =>", settings)
                 if (!settings.length
                     || !settings[0].data
                     || !settings[0].data.notify_when.node_down.active) return false;
