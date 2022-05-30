@@ -32,12 +32,14 @@
                 '<div class="modal-body">' +
                 '<pre class="no-margin">{{item | json}}</pre>' +
                 '</div>',
-                controller: function($scope,$uibModalInstance,_item){
-                  $scope.item = _item
-                  $scope.close = function(){
-                    $uibModalInstance.dismiss()
+                controller: ['$scope', '$uibModalInstance', '_item',
+                  function($scope, $uibModalInstance, _item) {
+                    $scope.item = _item
+                    $scope.close = function(){
+                      $uibModalInstance.dismiss()
+                    }
                   }
-                },
+                ],
                 controllerAs: '$ctrl',
                 resolve: {
                   _item: function () {

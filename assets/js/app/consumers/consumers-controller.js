@@ -27,57 +27,59 @@
             ariaLabelledBy: 'modal-title',
             ariaDescribedBy: 'modal-body',
             templateUrl: 'js/app/consumers/create-consumer-modal.html',
-            controller: function ($scope, $rootScope, $log, $uibModalInstance, MessageService, ConsumerModel) {
+            controller: ['$scope', '$rootScope', '$log', '$uibModalInstance', 'MessageService', 'ConsumerModel',
+              function ($scope, $rootScope, $log, $uibModalInstance, MessageService, ConsumerModel) {
 
-              $scope.consumer = {
-                username: '',
-                custom_id: '',
-                tags: []
-              }
-
-              $scope.close = close
-              $scope.submit = submit
-
-              $scope.onTagInputKeyPress = function ($event) {
-                if($event.keyCode === 13) {
-                  if(!$scope.consumer.tags) $scope.consumer.tags = [];
-                  $scope.consumer.tags = $scope.consumer.tags.concat($event.currentTarget.value);
-                  $event.currentTarget.value = null;
-                }
-              }
-
-              function submit() {
-
-                $scope.errors = {}
-
-                var data = _.cloneDeep($scope.consumer)
-                if (!data.custom_id) {
-                  delete data.custom_id;
+                $scope.consumer = {
+                  username: '',
+                  custom_id: '',
+                  tags: []
                 }
 
-                if (!data.username) {
-                  delete data.username;
+                $scope.close = close
+                $scope.submit = submit
+
+                $scope.onTagInputKeyPress = function ($event) {
+                  if($event.keyCode === 13) {
+                    if(!$scope.consumer.tags) $scope.consumer.tags = [];
+                    $scope.consumer.tags = $scope.consumer.tags.concat($event.currentTarget.value);
+                    $event.currentTarget.value = null;
+                  }
                 }
 
-                ConsumerModel.create(data)
-                  .then(function (res) {
-                    MessageService.success("Consumer created successfully!")
-                    $rootScope.$broadcast('consumer.created', res.data)
-                    close()
-                    // Navigate to the newly created consumers page
-                    $state.go('consumers.edit',{id:res.data.id});
-                  }).catch(function (err) {
-                  $log.error("Failed to create consumer", err)
-                  ConsumerModel.handleError($scope, err);
+                function submit() {
 
-                });
+                  $scope.errors = {}
+
+                  var data = _.cloneDeep($scope.consumer)
+                  if (!data.custom_id) {
+                    delete data.custom_id;
+                  }
+
+                  if (!data.username) {
+                    delete data.username;
+                  }
+
+                  ConsumerModel.create(data)
+                    .then(function (res) {
+                      MessageService.success("Consumer created successfully!")
+                      $rootScope.$broadcast('consumer.created', res.data)
+                      close()
+                      // Navigate to the newly created consumers page
+                      $state.go('consumers.edit',{id:res.data.id});
+                    }).catch(function (err) {
+                    $log.error("Failed to create consumer", err)
+                    ConsumerModel.handleError($scope, err);
+
+                  });
+                }
+
+
+                function close() {
+                  $uibModalInstance.dismiss()
+                }
               }
-
-
-              function close() {
-                $uibModalInstance.dismiss()
-              }
-            },
+            ],
             controllerAs: '$ctrl',
           });
         }

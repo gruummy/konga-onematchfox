@@ -29,83 +29,79 @@
             size: 'lg',
 
             templateUrl: 'js/app/snapshots/views/snapshot-apply-modal.html',
-            controller: function ($scope, $uibModalInstance, SnapshotsService, UserService, _snapshot) {
+            controller: ['$scope', '$uibModalInstance', 'SnapshotsService',
+              'UserService', '_snapshot',
+              function ($scope, $uibModalInstance, SnapshotsService, UserService, _snapshot) {
 
-              $scope.user = UserService.user()
+                $scope.user = UserService.user()
 
-              $scope.ready = false;
-              $scope.imports = []
-
-              $scope.objects = {}
-              Object.keys(_snapshot.data).forEach(function (item) {
-                $scope.objects[item] = {
-                  isChecked: false
-                };
-              })
-
-
-              $scope.updateImports = function () {
+                $scope.ready = false;
                 $scope.imports = []
-                Object.keys($scope.objects).forEach(function (key) {
-                  if ($scope.objects[key].isChecked) {
-                    $scope.imports.push(key)
-                  }
-                });
-              }
 
-              $scope.close = function () {
-                $uibModalInstance.dismiss()
-              }
+                $scope.objects = {}
+                Object.keys(_snapshot.data).forEach(function (item) {
+                  $scope.objects[item] = {
+                    isChecked: false
+                  };
+                })
 
 
-              $scope.selectNode = function () {
-                $uibModal.open({
-                  animation: true,
-                  ariaLabelledBy: 'modal-title',
-                  ariaDescribedBy: 'modal-body',
-                  templateUrl: 'js/app/connections/connections-modal.html',
-                  controller: 'UpdateUserNodeController',
-                  controllerAs: '$ctrl',
-                  resolve: {
-                    _nodes: [
-                      '_',
-                      'ListConfig', 'SocketHelperService',
-                      'NodeModel',
-                      function resolve(
-                        _,
-                        ListConfig, SocketHelperService,
-                        NodeModel
-                      ) {
-                        return NodeModel.load({
-                          sort: 'createdAt DESC'
-                        });
-                      }
-                    ]
-                  }
-                });
-              }
-
-              $scope.restore = function () {
-                $scope.ready = true;
-                $scope.restoring = true;
-                SnapshotsService.restoreSnapshot(_snapshot.id, $scope.imports)
-                  .then(function (success) {
-                    $scope.results = success.data
-                    $scope.restoring = false;
-                  })
-                  .catch(function (err) {
-                    console.error("restoreSnapshot:error", err)
-                    $scope.restoring = false;
-                    if (err.data && err.data.message) {
-                      MessageService.error(err.data ? (err.data.message || 'Undefined error') : 'Server error');
+                $scope.updateImports = function () {
+                  $scope.imports = []
+                  Object.keys($scope.objects).forEach(function (key) {
+                    if ($scope.objects[key].isChecked) {
+                      $scope.imports.push(key)
                     }
                   });
+                }
+
+                $scope.close = function () {
+                  $uibModalInstance.dismiss()
+                }
+
+
+                $scope.selectNode = function () {
+                  $uibModal.open({
+                    animation: true,
+                    ariaLabelledBy: 'modal-title',
+                    ariaDescribedBy: 'modal-body',
+                    templateUrl: 'js/app/connections/connections-modal.html',
+                    controller: 'UpdateUserNodeController',
+                    controllerAs: '$ctrl',
+                    resolve: {
+                      _nodes: ['_', 'NodeModel',
+                        function resolve(_, NodeModel) {
+                          return NodeModel.load({
+                            sort: 'createdAt DESC'
+                          });
+                        }
+                      ]
+                    }
+                  });
+                }
+
+                $scope.restore = function () {
+                  $scope.ready = true;
+                  $scope.restoring = true;
+                  SnapshotsService.restoreSnapshot(_snapshot.id, $scope.imports)
+                    .then(function (success) {
+                      $scope.results = success.data
+                      $scope.restoring = false;
+                    })
+                    .catch(function (err) {
+                      console.error("restoreSnapshot:error", err)
+                      $scope.restoring = false;
+                      if (err.data && err.data.message) {
+                        MessageService.error(err.data ? (err.data.message || 'Undefined error') : 'Server error');
+                      }
+                    });
+                }
+
+                //restore()
+
+
               }
-
-              //restore()
-
-
-            },
+            ],
             resolve: {
               _snapshot: function () {
                 return $scope.originalSnapshot

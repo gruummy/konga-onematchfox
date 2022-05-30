@@ -29,9 +29,7 @@
               views: {
                   'content@': {
                       templateUrl: 'js/app/core/auth/layout.html',
-                      controller: function($scope,$location) {
-
-
+                      controller: function() {
                       }
                   }
               }

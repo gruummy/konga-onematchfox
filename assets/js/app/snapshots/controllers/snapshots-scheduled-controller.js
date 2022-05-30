@@ -172,112 +172,115 @@
                         // size : 'sm',
                         backdrop: 'static',
                         keyboard: false,
-                        controller: function(_,$scope,$rootScope,$log,$uibModalInstance, NodeModel, SnapshotSchedule) {
+                        controller: ['_', '$scope', '$rootScope',
+                          '$uibModalInstance', 'NodeModel', 'SnapshotSchedule',
+                          function(_, $scope, $rootScope, $uibModalInstance, NodeModel, SnapshotSchedule) {
 
-                            $scope.data = {
-                                cron : {
-                                    minute     : '*',
-                                    hour       : '*',
-                                    dayOfMonth : '*',
-                                    month      : '*',
-                                    dayOfWeek  : '*',
-                                },
-                                connection : null,
-                                active : true
-                            }
+                              $scope.data = {
+                                  cron : {
+                                      minute     : '*',
+                                      hour       : '*',
+                                      dayOfMonth : '*',
+                                      month      : '*',
+                                      dayOfWeek  : '*',
+                                  },
+                                  connection : null,
+                                  active : true
+                              }
 
-                            $scope.cronString = "";
+                              $scope.cronString = "";
 
-                            $scope.onCronValueChanged = function() {
-                                updateCronString();
-                            }
-
-
-                            $scope.prettyCron = function(cron) {
-                                return $rootScope.prettyCron.toString(cron);
-                            }
+                              $scope.onCronValueChanged = function() {
+                                  updateCronString();
+                              }
 
 
-                            $scope.alerts = [];
+                              $scope.prettyCron = function(cron) {
+                                  return $rootScope.prettyCron.toString(cron);
+                              }
 
 
-                            $scope.connections = [];
-
-                            $scope.close = function(){
-                                $uibModalInstance.dismiss();
-                            };
-
-                            $scope.closeAlert = function(index) {
-                                $scope.alerts.splice(index, 1);
-                            };
+                              $scope.alerts = [];
 
 
-                            $scope.submit = function () {
+                              $scope.connections = [];
 
-                                $scope.errorMessage = "";
+                              $scope.close = function(){
+                                  $uibModalInstance.dismiss();
+                              };
 
-
-                                if(!$scope.data.connection) {
-                                    $scope.alerts.push({ type: 'danger', msg: 'You need to select a connection.' });
-                                    return false;
-                                }
-
-
-
-                                // Fill in defaults
-                                var cron = []
-                                Object.keys($scope.data.cron).forEach(function (key) {
-
-                                    cron.push($scope.data.cron[key] || '*');
-                                });
-
-                                var data = {
-                                    cron : cron.join(" "),
-                                    connection : $scope.data.connection,
-                                    active : $scope.data.active
-                                };
+                              $scope.closeAlert = function(index) {
+                                  $scope.alerts.splice(index, 1);
+                              };
 
 
-                                SnapshotSchedule.create(data)
-                                    .then(function(created){
-                                        console.log("SNAPSHOT SCHEDULE CREATED", created);
-                                        $uibModalInstance.close(created);
-                                }).catch(function(err){
-                                    console.log("FAILED TO CREATE SNAPSHOT SCHEDULE", err);
-                                    if(err.data && err.data.message) {
-                                        $scope.alerts.push({ type: 'danger', msg: err.data.message });
-                                    }
-                                });
+                              $scope.submit = function () {
+
+                                  $scope.errorMessage = "";
 
 
-                            }
+                                  if(!$scope.data.connection) {
+                                      $scope.alerts.push({ type: 'danger', msg: 'You need to select a connection.' });
+                                      return false;
+                                  }
 
 
-                            function updateCronString() {
-                                var cron = []
-                                Object.keys($scope.data.cron).forEach(function (key) {
 
-                                    cron.push($scope.data.cron[key] || '*');
-                                });
+                                  // Fill in defaults
+                                  var cron = []
+                                  Object.keys($scope.data.cron).forEach(function (key) {
 
-                                $scope.cronString = cron.join(" ");
-                            }
+                                      cron.push($scope.data.cron[key] || '*');
+                                  });
 
-
-                            function fetchData() {
-                                NodeModel.fetch().then(function (connections) {
-                                    $scope.connections = connections;
-                                }).catch(function (err) {
-
-                                });
-                            }
+                                  var data = {
+                                      cron : cron.join(" "),
+                                      connection : $scope.data.connection,
+                                      active : $scope.data.active
+                                  };
 
 
-                            updateCronString();
-                            fetchData();
+                                  SnapshotSchedule.create(data)
+                                      .then(function(created){
+                                          console.log("SNAPSHOT SCHEDULE CREATED", created);
+                                          $uibModalInstance.close(created);
+                                  }).catch(function(err){
+                                      console.log("FAILED TO CREATE SNAPSHOT SCHEDULE", err);
+                                      if(err.data && err.data.message) {
+                                          $scope.alerts.push({ type: 'danger', msg: err.data.message });
+                                      }
+                                  });
 
 
-                        }
+                              }
+
+
+                              function updateCronString() {
+                                  var cron = []
+                                  Object.keys($scope.data.cron).forEach(function (key) {
+
+                                      cron.push($scope.data.cron[key] || '*');
+                                  });
+
+                                  $scope.cronString = cron.join(" ");
+                              }
+
+
+                              function fetchData() {
+                                  NodeModel.fetch().then(function (connections) {
+                                      $scope.connections = connections;
+                                  }).catch(function (err) {
+
+                                  });
+                              }
+
+
+                              updateCronString();
+                              fetchData();
+
+
+                          }
+                        ]
                     });
 
 

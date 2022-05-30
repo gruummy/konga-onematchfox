@@ -82,11 +82,13 @@
             '<div class="modal-footer dialog">' +
             '<button class="btn btn-success btn-link" data-ng-click="close()">OK</button>' +
             '</div>',
-            controller: function($scope,$uibModalInstance){
-              $scope.close =  function() {
-                $uibModalInstance.dismiss()
+            controller: ['$scope', '$uibModalInstance',
+              function($scope, $uibModalInstance) {
+                $scope.close =  function() {
+                  $uibModalInstance.dismiss()
+                }
               }
-            },
+            ],
             size: 'sm'
           });
 

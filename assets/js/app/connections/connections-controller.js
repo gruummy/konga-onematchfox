@@ -163,35 +163,35 @@
             ariaLabelledBy: 'modal-title',
             ariaDescribedBy: 'modal-body',
             templateUrl: 'js/app/connections/node-status-check-modal.html',
-            controller: function (_, $scope, $rootScope, $log, $uibModalInstance, NodeModel, _node) {
-
-
-              $scope.close = function () {
-                $uibModalInstance.dismiss()
-              }
-
-              NodeModel.fetch(_node.id).then(function (node) {
-                $scope.node = node
-              })
-
-
-              $scope.toggleHealthChecks = function (node) {
-                NodeModel.update(node.id, {
-                  health_checks: node.health_checks
-                }).then(function (_node) {
-                  $rootScope.$broadcast('kong.node.updated', _node)
-                  MessageService.success("Health checks " + (node.health_checks ? " enabled" : " disabled") + " for the specified node")
-                })
-              }
-
-              $rootScope.$on('node.health_checks', function (event, data) {
-                if (data.node_id == $scope.node.id) {
-                  $scope.node.health_check_details = data
-                  $scope.$apply()
+            controller: ['_', '$scope', '$rootScope', '$uibModalInstance', 'NodeModel', '_node',
+              function (_, $scope, $rootScope, $uibModalInstance, NodeModel, _node) {
+                $scope.close = function () {
+                  $uibModalInstance.dismiss()
                 }
-              })
 
-            },
+                NodeModel.fetch(_node.id).then(function (node) {
+                  $scope.node = node
+                })
+
+
+                $scope.toggleHealthChecks = function (node) {
+                  NodeModel.update(node.id, {
+                    health_checks: node.health_checks
+                  }).then(function (_node) {
+                    $rootScope.$broadcast('kong.node.updated', _node)
+                    MessageService.success("Health checks " + (node.health_checks ? " enabled" : " disabled") + " for the specified node")
+                  })
+                }
+
+                $rootScope.$on('node.health_checks', function (event, data) {
+                  if (data.node_id == $scope.node.id) {
+                    $scope.node.health_check_details = data
+                    $scope.$apply()
+                  }
+                })
+
+              }
+            ],
             resolve: {
               _node: function () {
                 return node

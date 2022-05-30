@@ -41,22 +41,23 @@
             ariaDescribedBy: 'modal-body',
             size: 'sm',
             templateUrl: 'js/app/settings/configure-integration-modal.html',
-            controller: function (_, $scope, $rootScope, $log, $uibModalInstance, MessageService, _item) {
+            controller: ['_', '$scope', '$uibModalInstance', '_item',
+              function (_, $scope, $uibModalInstance, _item) {
 
-              $scope.integration = _item;
+                $scope.integration = _item;
 
-              $scope.close = function () {
-                $uibModalInstance.dismiss();
+                $scope.close = function () {
+                  $uibModalInstance.dismiss();
+                }
+
+
+                $scope.submit = function () {
+                  updateKongaIntegration($scope.integration);
+                  $uibModalInstance.dismiss();
+                }
+
               }
-
-
-              $scope.submit = function () {
-                updateKongaIntegration($scope.integration);
-                $uibModalInstance.dismiss();
-              }
-
-
-            },
+            ],
             resolve: {
               _item: function () {
                 return item;
@@ -73,57 +74,60 @@
             ariaDescribedBy: 'modal-body',
             size: 'sm',
             templateUrl: 'js/app/settings/configure-transport-modal.html',
-            controller: function (_, $scope, $rootScope, $log, $uibModalInstance, MessageService,
-                                  EmailTransport, _transport) {
+            controller: ['_', '$scope', '$log', '$uibModalInstance',
+              'MessageService', 'EmailTransport', '_transport',
+              function (_, $scope, $log, $uibModalInstance, MessageService,
+                EmailTransport, _transport) {
 
-              $scope.transport = _transport
-              $log.info("configureTransport:transport => ", $scope.transport)
-
-
-              $scope.close = function () {
-                $uibModalInstance.dismiss()
-              }
-
-              $scope.submit = function () {
-                EmailTransport.update($scope.transport.id, {
-                  settings: $scope.transport.settings
-                }).then(function (updated) {
-                  MessageService.success("Transport updated!")
-                  $scope.close()
-                })
-              }
+                $scope.transport = _transport
+                $log.info("configureTransport:transport => ", $scope.transport)
 
 
-              $scope.getModelParent = function (path) {
-                var segs = path.split('.');
-                var root = $scope.transport.settings;
-
-                while (segs.length > 1) {
-                  var pathStep = segs.shift();
-                  if (typeof root[pathStep] === 'undefined') {
-                    root[pathStep] = {};
-                  }
-                  root = root[pathStep];
+                $scope.close = function () {
+                  $uibModalInstance.dismiss()
                 }
-                return root;
-              };
 
-              $scope.getModelLeaf = function (path) {
-                var segs = path.split('.');
-                return segs[segs.length - 1];
-              };
+                $scope.submit = function () {
+                  EmailTransport.update($scope.transport.id, {
+                    settings: $scope.transport.settings
+                  }).then(function (updated) {
+                    MessageService.success("Transport updated!")
+                    $scope.close()
+                  })
+                }
 
 
-              $scope.getItemValue = function (item, path) {
-                return _.get(item, path, "")
+                $scope.getModelParent = function (path) {
+                  var segs = path.split('.');
+                  var root = $scope.transport.settings;
+
+                  while (segs.length > 1) {
+                    var pathStep = segs.shift();
+                    if (typeof root[pathStep] === 'undefined') {
+                      root[pathStep] = {};
+                    }
+                    root = root[pathStep];
+                  }
+                  return root;
+                };
+
+                $scope.getModelLeaf = function (path) {
+                  var segs = path.split('.');
+                  return segs[segs.length - 1];
+                };
+
+
+                $scope.getItemValue = function (item, path) {
+                  return _.get(item, path, "")
+                }
+
+                $scope.setItemValue = function (item, path, value) {
+                  return _.set(item, path, value)
+                }
+
+
               }
-
-              $scope.setItemValue = function (item, path, value) {
-                return _.set(item, path, value)
-              }
-
-
-            },
+            ],
             resolve: {
               _transport: function () {
                 return transport
