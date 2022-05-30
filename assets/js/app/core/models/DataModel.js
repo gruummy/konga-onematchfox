@@ -8,13 +8,9 @@
 
   angular.module('frontend.core.models')
     .factory('DataModel', [
-      '$sailsSocket', '$log',
-      '_','$rootScope',
-      'DataService','MessageService',
+      '$sailsSocket', '$log', '_', 'DataService', 'MessageService',
       function(
-        $sailsSocket, $log,
-        _,$rootScope,
-        DataService,MessageService
+        $sailsSocket, $log, _, DataService, MessageService
       ) {
         /**
          * Constructor for actual data model.

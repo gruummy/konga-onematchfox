@@ -55,7 +55,7 @@ var self = module.exports = {
   },
 
   /**
-   * Setup the actual hooks for Kong's entities like `services`,`apis`,`routes` etc.
+   * Setup the actual hooks for Kong's entities like `services`,`routes` etc.
    */
   hooks: {
     services: {
@@ -161,26 +161,6 @@ var self = module.exports = {
 
           return next();
         })
-      },
-    },
-    apis: {
-      afterDelete: function(req, next) {
-        if(!req.connection) return next();
-        // The path must be of type /kong/<entityName>/<entityId>
-        var entityId = req.path.replace("/kong","").split("/").filter(function (e) {
-          return e;
-        })[1];
-
-        sails.models.apihealthcheck.destroy({
-          api_id: entityId
-        }).exec(function (err) {
-          if(err) {
-            sails.log("Failed to delete healthcecks of API " + entityId);
-            return next(err);
-          }
-
-          return next();
-        });
       },
     },
     upstreams: {

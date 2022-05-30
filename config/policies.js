@@ -52,13 +52,6 @@ module.exports.policies = {
     '*': ['authenticated', 'dynamicNode'],
   },
 
-  ApiHealthCheckController: {
-    '*': ['authenticated', 'dynamicNode'],
-    'subscribeHealthChecks': ['authenticated'],
-    'reset' : ['authenticated', 'dynamicNode', 'isAdmin']
-  },
-
-
   // User controller
   UserController: {
     '*': ['authenticated', 'adminOrSelf'],
@@ -119,10 +112,7 @@ module.exports.policies = {
     '*': ['authenticated', 'isAdmin'],
   },
 
-
   KongProxyController: {
     "*": ['authenticated', 'dynamicNode']
   }
-
-
 };

@@ -1,9 +1,7 @@
 'use strict';
 
 const unirest = require("unirest")
-const ApiHealthCheckService = require('../services/ApiHealthCheckService')
 const JWT = require("./Token");
-const Utils = require('../helpers/ensure-semver-format');
 const ProxyHooks = require('../services/KongProxyHooks');
 const _ = require('lodash');
 
@@ -194,12 +192,12 @@ var KongService = {
         .headers(KongService.headers(req, true))
         .end(function (response) {
           if (response.error) return res.kongError(response)
-          var apis = previousData.concat(response.body.data);
+          var data = previousData.concat(response.body.data);
           if (response.body.next) {
-            getData(apis, response.body.next);
+            getData(data, response.body.next);
           }
           else {
-            response.body.data = apis;
+            response.body.data = data;
             return res.json(response.body);
           }
         });
@@ -213,15 +211,6 @@ var KongService = {
       .send(req.body)
       .end(function (response) {
         if (response.error) return res.kongError(response);
-
-        if (req.url.indexOf("/kong/apis") > -1) {
-          // If api was updated, update its health checks as well
-          ApiHealthCheckService.updateCb({
-            api_id: response.body.id
-          }, {api: response.body}, function (err, updated) {
-          });
-        }
-
         return res.json(response.body);
       });
   },
@@ -232,16 +221,6 @@ var KongService = {
       .send(req.body)
       .end(function (response) {
         if (response.error) return cb(response);
-
-        if (req.url.indexOf("/kong/apis") > -1) {
-          // If api was updated, update its health checks as well
-          // If api was updated, update its health checks as well
-          ApiHealthCheckService.updateCb({
-            api_id: response.body.id
-          }, {api: response.body}, function (err, updated) {
-          });
-        }
-
         return cb(null, response.body);
       });
   },
@@ -261,18 +240,6 @@ var KongService = {
       .headers(KongService.headers(req, true))
       .end(function (response) {
         if (response.error) return res.kongError(response);
-
-        if (req.url.indexOf("/kong/apis") > -1) {
-          // If api was deleted, delete its health checks as well
-          var id = req.url.substr(req.url.lastIndexOf('/') + 1)
-
-          // If api was updated, update its health checks as well
-          ApiHealthCheckService.deleteCb({
-            api_id: id
-          }, function (err, updated) {
-          });
-        }
-
         return res.json(response.body);
       })
   },
@@ -282,17 +249,6 @@ var KongService = {
       .headers(KongService.headers(req, true))
       .end(function (response) {
         if (response.error) return cb(response);
-
-        if (req.url.indexOf("/kong/apis") > -1) {
-          // If api was deleted, delete its health checks as well
-          var id = req.url.pop() || req.url.pop();  // handle potential trailing slash
-
-          ApiHealthCheckService.deleteCb({
-            api_id: id
-          }, function (err, updated) {
-          });
-        }
-
         return cb(null, response.body);
       });
   },

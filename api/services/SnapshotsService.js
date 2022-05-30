@@ -104,7 +104,6 @@ module.exports = {
 
   takeSnapShot: function (name, node, cb) {
 
-
     // Get node
     KongService.nodeInfo(node, function (err, status) {
       if (err) {
@@ -112,20 +111,7 @@ module.exports = {
       }
 
       var result = {}
-
-      var endpoints = ['/apis', '/plugins', '/consumers']
-
-      status.version = sails.helpers.ensureSemverFormat(status.version);
-
-      if (semver.gte(status.version, '0.10.0')) {
-        endpoints = endpoints.concat(['/upstreams']);
-      }
-
-      if (semver.gte(status.version, '0.13.0')) {
-        endpoints = endpoints.concat(['/services', '/routes']);
-      }
-
-
+      var endpoints = ['/services', '/routes', '/plugins', '/consumers', '/upstreams']
       var fns = []
 
       endpoints.forEach(function (endpoint) {

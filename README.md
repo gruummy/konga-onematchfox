@@ -51,14 +51,8 @@ If you need to discuss anything Konga related, we have a chatroom on Gitter:
 * MySQL/PostgreSQL database integration
 
 ## Compatibility
-**From 0.15.0 onwards, parts of Konga are**
-- ONLY compatible with Kong 2.(something?)
-- possibly broken?
 
-**From 0.14.0 onwards, Konga is ONLY compatible with Kong 1.x**
-
-If you're on an older Kong version , use [this](https://github.com/pantsel/konga/tree/legacy) branch 
-or `konga:legacy` from docker hub instead.
+**(This fork of) Konga is ONLY compatible with Kong 2.x**
 
 ## Prerequisites
 - A running [Kong installation](https://getkong.org/) 

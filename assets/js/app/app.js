@@ -9,7 +9,6 @@
   // Create frontend module and specify dependencies for that
   angular.module('frontend', [
     'angular-spinkit',
-    //'frontend-templates',
     'frontend.core',
     'frontend.dashboard',
     'frontend.settings',
@@ -20,14 +19,11 @@
     'frontend.certificates',
     'frontend.users',
     'frontend.consumers',
-    'frontend.apis',
     'frontend.connections',
     'frontend.snapshots',
     'frontend.cluster',
-    'frontend.healthchecks',
     'frontend.services',
     'frontend.routes'
-
   ]);
 
 

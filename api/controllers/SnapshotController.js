@@ -246,7 +246,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
   //       });
   //     }
   //
-  //     var orderedEntities = ["apis", "consumers", "plugins", "upstreams", "upstream_targets"];
+  //     var orderedEntities = ["consumers", "plugins", "upstreams", "upstream_targets"];
   //     var imports = _.filter(orderedEntities, function (entity) {
   //       return requestedImports.indexOf(entity) > -1;
   //     });

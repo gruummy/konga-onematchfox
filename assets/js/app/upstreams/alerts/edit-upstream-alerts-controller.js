@@ -8,11 +8,8 @@
 
   angular.module('frontend.upstreams')
     .controller('EditUpstreamAlertsController', [
-      '_', '$scope', '$rootScope', '$stateParams',
-      '$log', '$state', 'Upstream', 'MessageService', '$uibModal', 'DataModel',
-      function controller(_, $scope, $rootScope, $stateParams,
-                          $log, $state, Upstream, MessageService, $uibModal, DataModel) {
-
+      '_', '$scope', '$rootScope', '$stateParams', 'DataModel',
+      function controller(_, $scope, $rootScope, $stateParams, DataModel) {
 
         console.log("Loaded EditUpstreamAlertsController");
         const Alert = new DataModel('api/upstreamalert', true);

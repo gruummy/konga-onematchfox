@@ -83,9 +83,7 @@
             return 'services'
           } else if(plugin.route) {
             return 'routes'
-          } else if(plugin.api) {
-            return 'apis'
-          }else{
+          } else {
             return 'global'
           }
         }

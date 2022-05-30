@@ -67,12 +67,6 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
         ],
 
         user_permissions: {
-          apis: {
-            create: false,
-            read: true,
-            update: false,
-            delete: false
-          },
           services: {
             create: false,
             read: true,

@@ -6,8 +6,8 @@
      */
     angular.module('frontend.consumers')
         .service('ConsumerModel', [
-            'DataModel','MessageService','$q','$log',
-            function(DataModel,MessageService,$q,$log) {
+            'DataModel', 'MessageService',
+            function(DataModel, MessageService) {
 
                 var model = new DataModel('kong/consumers',true);
 

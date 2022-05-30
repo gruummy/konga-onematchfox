@@ -8,10 +8,10 @@
 
     angular.module('frontend.upstreams')
         .controller('AlertsModalController', [
-            '_','$scope', '$rootScope', 'UserService', 'DataModel',
+            '_', '$scope', '$rootScope', 'UserService', 'DataModel',
             'ListConfig', '$uibModalInstance', '_upstreams',
             function controller(_, $scope, $rootScope, UserService, DataModel,
-                                ListConfig, $uibModalInstance, _upstreams ) {
+                                ListConfig, $uibModalInstance, _upstreams) {
 
 
                 const Alert = new DataModel('api/upstreamalert', true);

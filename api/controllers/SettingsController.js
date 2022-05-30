@@ -26,7 +26,8 @@ module.exports = _.merge(_.cloneDeep(require('../base/Controller')), {
         // Remove integrations from public json
         delete _settings.data.integrations;
 
-        // Remove `users`
+        // Remove _deleted_ settings
+        delete _settings.data.user_permissions.apis;
         delete _settings.data.user_permissions.users;
 
         // Store settings in memory

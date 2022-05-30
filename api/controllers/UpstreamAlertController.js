@@ -1,5 +1,5 @@
 /**
- * ApiHealthCheckController
+ * UpstreamAlertHealthCheckController
  *
  * @description :: Server-side logic for managing upstream alerts
  * @help        :: See http://sailsjs.org/#!/documentation/concepts/Controllers

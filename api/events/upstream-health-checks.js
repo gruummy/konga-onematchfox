@@ -109,23 +109,6 @@ module.exports = {
         })
     },
 
-    updatehcHealthCheckDetails : function(hcId) {
-
-        var data = _.cloneDeep(tasks[hcId])
-        delete(data.cron)
-
-        sails.models.apihealthcheck.update({id: hcId},{
-            data : data
-        }).exec(function(err,updated){
-            // Fire and forger for now
-            if(err) {
-                sails.log("Upstream health:updatehcHealthCheckDetails:failed",err)
-            }else{
-                sails.sockets.blast('api.Upstream health', _.merge({hc_id:hcId},data));
-            }
-        })
-    },
-
     createTransporter : function(settings,cb) {
 
         sails.log("Upstream health:createTransporter => trying to get transport",{
@@ -232,92 +215,6 @@ module.exports = {
                   })
               }
           })
-
-        // sails.models.settings.find().limit(1)
-        //     .exec(function(err,settings) {
-        //         if (err) return cb(err)
-        //         sails.log("helath_checks:settings =>", settings)
-        //         if (!settings.length
-        //             || !settings[0].data
-        //             || !settings[0].data.notify_when.api_down.active) return false;
-        //
-        //
-        //         Utils.sendSlackNotification(settings[0],self.makePlainTextNotification(hc));
-        //
-        //         self.notifyNotificationEndpoint(hc)
-        //
-        //         self.createTransporter(settings[0],function(err,result){
-        //             if(err || !result) {
-        //                 sails.log("health_check:failed to create transporter. No notification will be sent.",err)
-        //             }else{
-        //                 var transporter = result.transporter
-        //                 var settings = result.settings
-        //                 var html = self.makeHTMLNotification(hc)
-        //
-        //                 sails.helpers.getAdminEmailList(function(err,receivers){
-        //                     sails.log("Upstream health:notify:receivers => ",  receivers)
-        //                     if(!err && receivers.length) {
-        //
-        //                         var mailOptions = {
-        //                             from: '"' + settings.email_default_sender_name + '" <' + settings.email_default_sender + '>', // sender address
-        //                             to: receivers.join(","), // list of receivers
-        //                             subject: 'An API is down or unresponsive', // Subject line
-        //                             html: html
-        //                         };
-        //
-        //                         if(settings.default_transport == 'sendmail') {
-        //                             sendmail(mailOptions, function(err, reply) {
-        //                                 if(err){
-        //                                     sails.log.error("Upstream health:notify:error",err)
-        //                                 }else{
-        //                                     sails.log.info("Upstream health:notify:success",reply)
-        //
-        //                                 }
-        //                             });
-        //                         }else{
-        //                             transporter.sendMail(mailOptions, function(error, info){
-        //                                 if(error){
-        //                                     sails.log.error("Upstream health:notify:error",error)
-        //
-        //                                 }else{
-        //                                     sails.log.info("Upstream health:notify:success",info)
-        //
-        //                                 }
-        //                             });
-        //                         }
-        //                     }
-        //                 })
-        //             }
-        //         })
-        //
-        //         tasks[hc.id].lastNotified = new Date();
-        //         self.updatehcHealthCheckDetails(hc.id)
-        //
-        //
-        //     });
-
-
-    },
-
-    notifyNotificationEndpoint : function(hc) {
-
-        sails.log("api_Upstream health:notifyNotificationEndpoint")
-        if(!hc.notification_endpoint) {
-            sails.log("api_Upstream health:notifyNotificationEndpoint => No notification endpoint defined")
-            return false;
-        }
-
-        unirest.post(hc.notification_endpoint)
-            .header('Content-Type', 'application/json')
-            .send(hc.api)
-            .end(function (response) {
-                if (response.error)  {
-                    sails.log("api_Upstream health:notifyNotificationEndpoint => Failed to notify notification endpoint",response.error)
-                }else{
-                    sails.log("api_Upstream health:notifyNotificationEndpoint => Succeeded to notify notification endpoint")
-                }
-
-            })
     },
 
     makeHTMLNotification : function makeHTMLNotification(connection, unhealthyTargets) {

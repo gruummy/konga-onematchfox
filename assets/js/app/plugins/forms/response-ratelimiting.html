@@ -217,20 +217,6 @@
                     </select>
                 </div>
 
-                <!-- TYPE: BOOLEAN -->
-                <div ng-switch-when="boolean">
-                    <input
-                            bs-switch
-                            ng-model="value.value"
-                            switch-size="small"
-                            type="checkbox"
-                            switch-on-text="YES"
-                            switch-off-text="NO"
-                            ng-change="updateApi(api)"
-                    >
-
-                </div>
-
                 <!-- TYPE: FILE -->
                 <div ng-switch-when="file">
                     <input type="file"

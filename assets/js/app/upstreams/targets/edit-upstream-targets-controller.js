@@ -13,10 +13,8 @@
       function controller(_, $scope, $rootScope, $stateParams, Upstream,
         MessageService, $uibModal, DataModel, ListConfig, $http, DialogService) {
 
-        var targetsEndpoint = $rootScope.compareKongVersion('0.12.0') >= 0 ? '/targets' : '/targets/active';
-        var Target = new DataModel('kong/upstreams/' + $stateParams.id + targetsEndpoint, true)
+        var Target = new DataModel('kong/upstreams/' + $stateParams.id + '/targets', true)
         Target.setScope($scope, false, 'items', 'itemCount');
-
 
         // Add default list configuration variable to current scope
         $scope = angular.extend($scope, angular.copy(ListConfig.getConfig('target', Target)));
@@ -27,10 +25,8 @@
         $scope.items = []
         $scope.totalItems = 0
 
-
         // Initialize used title items
         $scope.titleItems = ListConfig.getTitleItems('target');
-
 
         $scope.sort = {
           column: 'created_at',

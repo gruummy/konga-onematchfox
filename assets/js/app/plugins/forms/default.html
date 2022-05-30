@@ -48,17 +48,17 @@
                                                     <div ng-switch-when="string">
                                                         <textarea ng-model="field[getFieldProp(field)].value[getFieldProp(_field)]" class="form-control"></textarea>
                                                     </div>
-    
+
                                                     <!-- TYPE: INTEGER -->
                                                     <div ng-switch-when="integer">
                                                         <input type="number" ng-model="field[getFieldProp(field)].value[getFieldProp(_field)]" class="form-control"></input>
                                                     </div>
-    
+
                                                     <!-- TYPE: NUMBER -->
                                                     <div ng-switch-when="number">
                                                         <input type="number" ng-model="field[getFieldProp(field)].value[getFieldProp(_field)]" class="form-control"></input>
                                                     </div>
-    
+
                                                      <!-- TYPE: BOOLEAN -->
                                                     <div ng-switch-when="boolean">
                                                         <input
@@ -69,12 +69,12 @@
                                                                 switch-on-text="YES"
                                                                 switch-off-text="NO"
                                                         >
-    
+
                                                     </div>
-    
+
                                                 </div>
                                             </div>
-                                           
+
                                         </div>
                                     </div>
                                 </div>
@@ -202,20 +202,6 @@
                     <select class="form-control"  ng-model="value.value">
                         <option  ng-repeat="item in units" ng-value="item">{{item}}</option>
                     </select>
-                </div>
-
-                <!-- TYPE: BOOLEAN -->
-                <div ng-switch-when="boolean">
-                    <input
-                            bs-switch
-                            ng-model="value.value"
-                            switch-size="small"
-                            type="checkbox"
-                            switch-on-text="YES"
-                            switch-off-text="NO"
-                            ng-change="updateApi(api)"
-                    >
-
                 </div>
 
                 <!-- TYPE: FILE -->

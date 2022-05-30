@@ -65,7 +65,7 @@ module.exports = {
 
       var result = {}
 
-      var endpoints = ['/apis', '/plugins', '/consumers']
+      var endpoints = ['/plugins', '/consumers']
 
       status.version = sails.helpers.ensureSemverFormat(status.version);
 

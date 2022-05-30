@@ -3,10 +3,10 @@
 
   angular.module('frontend.plugins')
     .controller('PluginsController', [
-      '_', '$scope', '$log', '$state', 'ApiService', 'PluginsService', 'MessageService',
-      '$uibModal', 'DialogService', 'PluginModel', 'ListConfig', 'UserService',
-      function controller(_, $scope, $log, $state, ApiService, PluginsService, MessageService,
-                          $uibModal, DialogService, PluginModel, ListConfig, UserService) {
+      '_', '$scope', '$log', 'PluginsService', 'MessageService',
+      '$uibModal', 'PluginModel', 'ListConfig', 'UserService',
+      function controller(_, $scope, $log, PluginsService, MessageService,
+        $uibModal, PluginModel, ListConfig, UserService) {
 
         PluginModel.setScope($scope, false, 'items', 'itemCount');
         $scope = angular.extend($scope, angular.copy(ListConfig.getConfig('plugin', PluginModel)));
@@ -91,9 +91,7 @@
             return 'services'
           } else if(plugin.route) {
             return 'routes'
-          } else if(plugin.api) {
-            return 'apis'
-          }else{
+          } else {
             return 'global'
           }
         }

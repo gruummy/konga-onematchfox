@@ -8,12 +8,15 @@
 
   angular.module('frontend.plugins')
     .controller('AddPluginController', [
-      '_', '$scope', '$rootScope', '$log', '$state', 'ListConfig', 'ApiService',
-      'MessageService', 'ConsumerModel', 'ServiceService', 'DialogService', 'SocketHelperService', 'PluginHelperService',
-      'KongPluginsService', '$uibModalInstance', 'PluginsService', '_pluginName', '_schema', '_context',
-      function controller(_, $scope, $rootScope, $log, $state, ListConfig, ApiService,
-                          MessageService, ConsumerModel, ServiceService, DialogService, SocketHelperService, PluginHelperService,
-                          KongPluginsService, $uibModalInstance, PluginsService, _pluginName, _schema,_context) {
+      '_', '$scope', '$rootScope', '$log', '$state', 'ListConfig',
+      'MessageService', 'ConsumerModel', 'DialogService', 'SocketHelperService',
+      'PluginHelperService', 'KongPluginsService', '$uibModalInstance',
+      '_pluginName', '_schema', '_context',
+      function controller(_, $scope, $rootScope, $log, $state, ListConfig,
+        MessageService, ConsumerModel, DialogService, SocketHelperService,
+        PluginHelperService, KongPluginsService, $uibModalInstance, _pluginName,
+        _schema, _context
+      ) {
 
 
         if(_.isArray(_context)) {
@@ -103,13 +106,6 @@
           // Initialize request data
           var request_data = {
             name: _pluginName,
-          }
-
-          // Add api_id to request_data if defined
-          if ($scope.api) {
-            request_data.api = {
-              id: $scope.api.id
-            };
           }
 
           // Add service_id to request_data if defined

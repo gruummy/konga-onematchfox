@@ -253,7 +253,7 @@
           {
             state: 'services',
             show: function () {
-              return AuthService.hasPermission('services', 'read') && $rootScope.isGatewayVersionEqOrGreater('0.13.0')
+              return AuthService.hasPermission('services', 'read') && $rootScope.Gateway
             },
             title: 'Services',
             icon: 'mdi-cloud-outline',
@@ -262,7 +262,7 @@
           {
             state: 'routes',
             show: function () {
-              return AuthService.hasPermission('routes', 'read') && $rootScope.isGatewayVersionEqOrGreater('0.13.0')
+              return AuthService.hasPermission('routes', 'read') && $rootScope.Gateway
             },
             title: 'Routes',
             icon: 'mdi-directions-fork',

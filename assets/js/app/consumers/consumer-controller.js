@@ -31,33 +31,23 @@
             name: 'Credentials',
             icon: 'mdi-security'
           },
-          // {
-          //   id: 'apis',
-          //   name: 'Accessible APIs',
-          //   icon: 'mdi-cloud-outline'
-          // },
           {
             id: 'services',
             name: 'Accessible Routes',
             icon: 'mdi-cloud-outline'
+          },
+          {
+            id: 'plugins',
+            name: 'Plugins',
+            icon: 'mdi-power-plug'
           }
         ]
 
         if(!_.get($rootScope, 'Gateway.plugins.available_on_server.acl')) {
           $scope.sections = _.filter($scope.sections, function (item) {
-            return item.id !== 'groups' && item.id !== 'apis' && item.id !== 'services' && item.id !== 'routes'
+            return item.id !== 'groups' && item.id !== 'services' && item.id !== 'routes'
           })
         }
-
-        if (Semver.cmp($rootScope.Gateway.version, "0.11.0") >= 0) {
-          $scope.sections.push({
-            id: 'plugins',
-            name: 'Plugins',
-            icon: 'mdi-power-plug'
-          });
-        }
-
-        $scope.showPluginsSection = Semver.cmp($rootScope.Gateway.version, "0.11.0") >= 0;
 
         $scope.onTabsSelected = function (sectionId) {
           $scope.activeSection = sectionId;

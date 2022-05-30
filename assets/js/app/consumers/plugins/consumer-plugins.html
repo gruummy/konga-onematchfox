@@ -50,16 +50,6 @@
         </th>
         <td>{{::getContext(item)}}</td>
         <td>
-            <div data-ng-if="item.api.id">
-                <a ng-if="!item.api" href class="btn btn-link" data-ng-disabled="item.loading" ng-click="loadEntity(item, 'api', item.api.id)">
-                    <i class="mdi" ng-class="item.loading ? 'mdi-loading mdi-spin text-primary': 'mdi-eye-outline'"></i>
-                </a>
-                <a data-ui-sref="apis.edit({api_id:item.api.id})" style="vertical-align: middle">
-                    {{item.api ? item.api.name : item.api.id}}
-                </a>
-
-            </div>
-
             <div data-ng-if="item.service.id">
                 <a ng-if="!item.service" href class="btn btn-link" data-ng-disabled="item.loading" ng-click="loadEntity(item, 'service', item.service.id)">
                     <i class="mdi" ng-class="item.loading ? 'mdi-loading mdi-spin text-primary': 'mdi-eye-outline'"></i>
@@ -82,7 +72,7 @@
             </div>
 
 
-            <span data-ng-if="!item.api.id && !item.service.id && !item.route.id" > All Entrypoints </span>
+            <span data-ng-if="!item.service.id && !item.route.id" > All Entrypoints </span>
         </td>
         <td>{{item.created_at * 1000 | date : format : timezone}}</td>
 

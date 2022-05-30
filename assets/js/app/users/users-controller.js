@@ -8,13 +8,12 @@
 
   angular.module('frontend.users')
     .controller('UsersController', [
-      '_','$scope', '$q','$log', 'SocketHelperService', 'MessageService',
-        'UserService','$state','ApiService','$uibModal',
-        'DialogService','UserModel','ListConfig','_items','_count',
-      function controller(_,$scope, $q,$log,SocketHelperService, MessageService,
-                          UserService, $state, ApiService, $uibModal,
-                          DialogService,UserModel,ListConfig, _items, _count ) {
-
+      '_', '$scope', '$q', '$log', 'SocketHelperService', 'MessageService',
+      'UserService', 'DialogService', 'UserModel', 'ListConfig', '_items',
+      '_count',
+      function controller(_, $scope, $q, $log, SocketHelperService,
+        MessageService, UserService, DialogService, UserModel, ListConfig,
+        _items, _count) {
 
           UserModel.setScope($scope, false, 'items', 'itemCount');
 

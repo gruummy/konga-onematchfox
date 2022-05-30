@@ -8,14 +8,10 @@
 
   angular.module('frontend.plugins')
     .controller('AddPluginsController', [
-      '_', '$scope', '$rootScope', '$log',
-      '$state', 'ApiService', 'MessageService', 'DialogService',
-      'KongPluginsService', 'PluginsService', '$uibModal',
-      '_plugins', '_info',
-      function controller(_, $scope, $rootScope, $log,
-                          $state, ApiService, MessageService, DialogService,
-                          KongPluginsService, PluginsService, $uibModal,
-                          _plugins, _info) {
+      '_', '$scope', '$log', 'KongPluginsService', 'PluginsService',
+      '$uibModal', '_plugins', '_info',
+      function controller(_, $scope, $log, KongPluginsService, PluginsService,
+        $uibModal, _plugins, _info) {
 
 
         var info = _info.data
