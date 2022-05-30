@@ -2,6 +2,47 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.16.0](https://github.com/onematchfox/konga/releases/tag/0.16.0)
+
+### Features
+- Upgraded to Sails 1.5.2
+  - Lots of manual testing done post-upgrade. Potentially fixed some things -
+    probably broke others. Ran into multiple issues with minified
+    (`NODE_ENV=production`) JS code post-upgrade. Hopefully fixed all issues but
+    who knows...
+- Add support for newer versions of Postgres (i.e. `>11`).
+- Implement session expiry - see
+  [`KONGA_JWT_TOKEN_EXPIRY`](README.md#environment-variables).
+- Restrict management of users to admin
+  - This was done to simplify resolution of security issues in fixes below.
+    Allowing "regular" users to manage/access other users just introduces too
+    many questions around if/when/what they should be allowed to do. 
+- Use `allow` and `deny` as terms for access control
+  - See https://github.com/Kong/kong/blob/master/CHANGELOG.md#210
+
+### Fixes
+- Prevent non-admin user from escalating privileges to admin. Kudos to [whokilleddb](https://github.com/whokilleddb) for the disclosure to the upstream repo via [huntr.dev](https://huntr.dev/bounties/7440cefe-0b53-4f05-8ba5-43b8fac7bd4d/).
+- Prevent account take-over on websocket requests. Kudos to [salmankhwaja](https://github.com/salmankhwaja) for the disclosure to the upstream repo.
+
+### Dependencies
+- Upgraded from node `12` to `16`
+- Bumped dependencies across the board
+```
+v0.15.2:
+
+found 567 vulnerabilities (88 low, 150 moderate, 247 high, 82 critical)
+  run `npm audit fix` to fix them, or `npm audit` for details
+
+v0.16.0:
+
+66 vulnerabilities (6 low, 12 moderate, 36 high, 12 critical)
+```
+
+### Breaking Changes
+- Dropped support for MongoDB - don't use it, didn't feel like figuring it out 
+  during the upgrade process 🤷
+- Remove the deprecated support for APIs. Kong 2.x is required!
+
 ## [0.15.2](https://github.com/onematchfox/konga/releases/tag/0.15.1)
 
 ### Fixes
