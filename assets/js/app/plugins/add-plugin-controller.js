@@ -145,9 +145,9 @@
           PluginHelperService.applyMonkeyPatches(request_data, $scope.data.fields)
 
           // Create request data "config." properties
-          var config = PluginHelperService.createConfigProperties(request_data.name,$scope.data.fields)
+          var props = PluginHelperService.createConfigProperties(request_data.name,$scope.data.fields)
 
-          request_data = _.merge(request_data, config || {})
+          request_data.config = props.config.config
 
           // Delete unset fields
           Object.keys(request_data).forEach(function (key) {

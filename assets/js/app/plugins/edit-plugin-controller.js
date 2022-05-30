@@ -158,7 +158,7 @@
               if (fields[item].type === 'record' && fields[item].fields) {
                 fields[item].fields.forEach(field => {
                   const prop = Object.keys(field)[0];
-                  field[prop].value = _.get(_plugin.config, `${path}.${prop}`);
+                  field[prop].value = _.get(_plugin.config, prop);
                 })
               }
 
@@ -193,9 +193,9 @@
 
 
           // Create request data "config." properties
-          const config = PluginHelperService.createConfigProperties(_plugin.name,$scope.data.fields)
+          const props = PluginHelperService.createConfigProperties(_plugin.name,$scope.data.fields)
 
-          const finalData = _.merge(data, config)
+          const finalData = _.merge(data, props.config)
 
           console.log("REQUEST DATA =>", finalData);
 
