@@ -37,7 +37,8 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
 
     kong_api_key: {
       type: 'string',
-      defaultsTo: ''
+      defaultsTo: '',
+      allowNull: true
     },
 
     /**
@@ -50,11 +51,13 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
     },
 
     jwt_key: {
-      type: 'string'
+      type: 'string',
+      allowNull: true
     },
 
     jwt_secret: {
-      type: 'string'
+      type: 'string',
+      allowNull: true
     },
 
     /**
@@ -62,12 +65,14 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
      */
     username: {
       type: 'string',
-      defaultsTo: ''
+      defaultsTo: '',
+      allowNull: true
     },
 
     password: {
       type: 'string',
-      defaultsTo: ''
+      defaultsTo: '',
+      allowNull: true
     },
 
     kong_version: {
