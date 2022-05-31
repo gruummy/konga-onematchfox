@@ -311,6 +311,6 @@ module.exports = {
   // },
 
   explicitHost: process.env.HOST || "0.0.0.0",
-  hookTimeout: process.env.KONGA_HOOK_TIMEOUT || 60000,
+  hookTimeout: parseInt(process.env.KONGA_HOOK_TIMEOUT) || 60000,
   keepResponseErrors : true
 };
