@@ -74,16 +74,6 @@ module.exports.policies = {
     'remove': ['authenticated', 'isAdmin']
   },
 
-  NetdataConnectionController: {
-    '*': ['authenticated'],
-    'count': ['authenticated'],
-    'find': ['authenticated'],
-    'findOne': ['authenticated'],
-    'create': ['authenticated', 'isAdmin', 'addDataCreate'],
-    'update': ['authenticated', 'isAdmin', 'addDataUpdate'],
-    'destroy': ['authenticated', 'isAdmin']
-  },
-
   SnapshotController: {
     '*': ['authenticated'],
     'takeSnapShot': ['authenticated', 'isAdmin', 'dynamicNode', 'createUser'],

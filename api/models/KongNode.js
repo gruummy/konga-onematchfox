@@ -18,6 +18,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
       unique: true,
       autoIncrement: true
     },
+
     name: {
       type: 'string',
       required: true
@@ -32,14 +33,6 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
     kong_admin_url: {
       type: 'string',
       required: true
-    },
-
-    // netdata_connection: {
-    //   model: 'netdataconnection'
-    // },
-
-    netdata_url: {
-      type: 'string'
     },
 
     kong_api_key: {
@@ -71,6 +64,7 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
       type: 'string',
       defaultsTo: ''
     },
+
     password: {
       type: 'string',
       defaultsTo: ''
@@ -80,13 +74,16 @@ module.exports = _.merge(_.cloneDeep(require('../base/Model')), {
       type: 'string',
       defaultsTo: '0-10-x'
     },
+
     health_checks: {
       type: 'boolean',
       defaultsTo: false
     },
+
     health_check_details: {
       type: 'json'
     },
+
     active: {
       type: 'boolean',
       defaultsTo: false
