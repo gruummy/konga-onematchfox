@@ -64,7 +64,6 @@ module.exports = {
     console.log("Using postgres DB Adapter.");
 
     var self     = this;
-    var url      = dbConf.datastores.default.url;
     var user     = dbConf.datastores.default.user;
     var password = dbConf.datastores.default.password;
     var dbName   = dbConf.datastores.default.database;
@@ -72,7 +71,7 @@ module.exports = {
     var dbPort   = dbConf.datastores.default.port;
     var ssl      = dbConf.datastores.default.ssl;
 
-    var opts = url ? parse(url) : {
+    var opts = process.env.DB_URI ? parse(process.env.DB_URI) : {
       user: user,
       host: dbHost,
       database: dbName,

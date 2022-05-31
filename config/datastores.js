@@ -18,7 +18,6 @@ function buildDataStore() {
         database: process.env.DB_DATABASE ||'konga_database',
         password: process.env.DB_PASSWORD || 'kong',
         poolSize: process.env.DB_POOLSIZE || 10,
-        // schema: process.env.DB_PG_SCHEMA || 'public',
         ssl: process.env.DB_SSL ? true : false // If set, assume it's true
       }
 
@@ -28,6 +27,13 @@ function buildDataStore() {
         config.host = process.env.DB_HOST || 'localhost';
         config.user = process.env.DB_USER || 'kong';
         config.port = process.env.DB_PORT || 5432;
+
+        // HACK ALERT! sails-postgresql has weird issues encoding the password
+        // in the connection string. By explicitly setting the connection string
+        // (without a password) we can enforce it to encode this correctly.
+        // Related to https://github.com/balderdashy/sails/issues/7173
+        // :exploding-head:
+        config.url = `postgres://${config.user}@${config.host}:${config.port}/${config.database}`;
       }
 
       return config;
