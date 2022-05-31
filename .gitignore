@@ -111,6 +111,7 @@ npm-debug.log
 
 *~
 *#
+.envrc
 .DS_STORE
 .netbeans
 nbproject
