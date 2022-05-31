@@ -49,26 +49,11 @@ else if(argv._[0] === 'prepare') {
 
   Sails.log("Preparing database...")
 
-  if(!process.env.DB_ADAPTER && !argv.adapter) {
-    Sails.log.error("No db adapter defined. Set --adapter {mysql || postgres}")
-    return process.exit(1);
-  }
-
-  if(!process.env.DB_URI && !argv.uri) {
-    Sails.log.error("No db connection string is defined. Set --uri {db_connection_string}")
-    return process.exit(1);
-  }
-
-  process.env.DB_ADAPTER = process.env.DB_ADAPTER || argv.adapter;
-  process.env.DB_URI = process.env.DB_URI || argv.uri;
-  process.env.PORT = _.isString(argv.port) || _.isNumber(argv.port) ? argv.port : 1339;
-
   require("../makedb")(function(err) {
     if(err) return process.exit(1);
 
     Sails.load({
       environment: 'development',
-      port: process.env.PORT,
       hooks: {
         grunt: false
       }

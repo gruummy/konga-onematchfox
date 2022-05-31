@@ -141,22 +141,21 @@ Konga GUI will be available at `http://localhost:1337`
 ### Production
 
 ***************************************************************************************** 
-In case of `MySQL` or `PostgreSQL` adapters, Konga will not perform db migrations when running in production mode.
+Konga will not perform DB migrations when running in production mode (Sails.js
+forbids this).
 
-You can manually perform the migrations by calling ```$ node ./bin/konga.js  prepare``` 
-, passing the args needed for the database connectivity.
+You can manually perform the migrations by calling:
 
-For example: 
-
+``` bash
+$ node ./bin/konga.js prepare
 ```
-$ node ./bin/konga.js  prepare --adapter postgres --uri postgresql://localhost:5432/konga
-```
+
 The process will exit after all migrations are completed. 
 
 *****************************************************************************************
 
 Finally:
-```
+``` bash
 $ npm run production
 ```
 Konga GUI will be available at `http://localhost:1337`
