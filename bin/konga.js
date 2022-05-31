@@ -52,12 +52,17 @@ else if(argv._[0] === 'prepare') {
   require("../makedb")(function(err) {
     if(err) return process.exit(1);
 
+    var node_env = process.env.NODE_ENV
+    delete process.env.NODE_ENV
+
     Sails.load({
       environment: 'development',
       hooks: {
         grunt: false
       }
     }, function callback(error, sails) {
+
+      process.env.NODE_ENV = node_env
 
       if(error) {
         Sails.log.error("Failed to prepare database:",error)
