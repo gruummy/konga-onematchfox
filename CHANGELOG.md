@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.16.2](https://github.com/onematchfox/konga/releases/tag/0.16.0)
+
+### Fixes
+- Use standard application configuration for migrations
+  - No need to specify the `--adapter` and `--uri` parameters when running
+    `./bin/konga.js prepare`. The configuration will be loaded in the same
+    manner as when running the application itself.
+
 ## [0.16.1](https://github.com/onematchfox/konga/releases/tag/0.16.0)
 
 ### Fixes
