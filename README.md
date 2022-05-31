@@ -1,27 +1,12 @@
-## More than just another GUI to [KONG Admin API](http://getkong.org)    [![Build Status](https://travis-ci.org/pantsel/konga.svg?branch=master)](https://travis-ci.org/pantsel/konga)    [![Gitter chat](https://badges.gitter.im/pantsel-konga/Lobby.png)](https://gitter.im/pantsel-konga/Lobby)
+## More than just another GUI to [KONG Admin API](http://getkong.org)
 
+[![Dashboard](screenshots/bc3.png)](https://raw.githubusercontent.com/onematchfox/konga/master/screenshots/bc2.png)
 
-[![Dashboard](screenshots/bc3.png)](https://raw.githubusercontent.com/pantsel/konga/master/screenshots/bc2.png)
-
-_Konga is not an official app. No affiliation with [Kong](https://www.konghq.com/)._
-
-### Support the project
-If you find Konga helpful, 
-you can show your support and help me continue maintaining the project by [buying me a coffee](buymeacoff.ee/F1aRIj8CG)
-or becoming a [Patron](https://www.patreon.com/kongaui). Cheers!
-
-<a href="https://www.buymeacoffee.com/F1aRIj8CG" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/yellow_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
-
-
-## Supported by
-
-Special thanks to our supporters that help us keep the project going and the motivation alive.
-
-<a href="https://www.greenbird.com" target="_blank"><img src="screenshots/greenbird.png" width="250"></a>
+_Konga is not an official app. No affiliation with
+[Kong](https://www.konghq.com/)._
 
 ## Summary
 
-- [**Discussions & Support**](#discussions--support)
 - [**Features**](#features)
 - [**Compatibility**](#compatibility)
 - [**Prerequisites**](#prerequisites)
@@ -35,11 +20,6 @@ Special thanks to our supporters that help us keep the project going and the mot
 - [**More Kong related stuff**](#more-kong-related-stuff)
 - [**License**](#license)
 
-## Discussions & Support
-If you need to discuss anything Konga related, we have a chatroom on Gitter:
-
-[![Gitter chat](https://badges.gitter.im/pantsel-konga/Lobby.png)](https://gitter.im/pantsel-konga/Lobby)
-
 ## Features
 * Manage all Kong Admin API Objects.
 * Import Consumers from remote sources (Databases, files, APIs etc.).
@@ -52,11 +32,12 @@ If you need to discuss anything Konga related, we have a chatroom on Gitter:
 
 ## Compatibility
 
-**(This fork of) Konga is ONLY compatible with Kong 2.x**
+**(This fork of) Konga is ONLY compatible with Kong `2.x`**
 
 ## Prerequisites
+
 - A running [Kong installation](https://getkong.org/) 
-- Nodejs >= 8, <= 12.x (12.16 LTS is recommended)
+- Nodejs >= 16
 - Npm
 
 ## Used libraries
@@ -65,27 +46,27 @@ If you need to discuss anything Konga related, we have a chatroom on Gitter:
 
 ## Installation
 
-Install `npm` and `node.js`. Instructions can be found [here](http://sailsjs.org/#/getStarted?q=what-os-do-i-need).
+Install `npm` and `node.js`. Instructions can be found
+[here](http://sailsjs.org/#/getStarted?q=what-os-do-i-need).
 
 Install `bower`, ad `gulp` packages.
 ```
-$ git clone https://github.com/pantsel/konga.git
+$ git clone https://github.com/onematchfox/konga.git
 $ cd konga
 $ npm i
 ```
 
 ## Configuration
-You can configure your  application to use your environment specified
-settings.
 
-There is an example configuration file on the root folder.
+You can configure your application via environment variables. See the example
+configuration file on the root folder.
 
 ```
 .env_example
 ```
 
-Just copy this to `.env` and make necessary changes to it. Note that this
-`.env` file is in .gitignore so it won't go to VCS at any point.
+Just copy this to `.env` and make necessary changes to it. Note that this `.env`
+file is in .gitignore so it won't go to VCS at any point.
 
 ## Environment variables
 These are the general environment variables Konga uses.
@@ -117,7 +98,8 @@ These are the general environment variables Konga uses.
 
 ### Databases Integration
 
-Konga is bundled with It's own persistence mechanism for storing users and configuration.
+Konga is bundled with its own persistence mechanism for storing users and
+configuration.
 
 A local persistent object store is used by default, which works great as a
 bundled, starter database (with the strict caveat that it is for non-production
@@ -160,26 +142,28 @@ $ npm run production
 ```
 Konga GUI will be available at `http://localhost:1337`
 
-
 ### Production Docker Image
 
-The following instructions assume that you have a running Kong instance following the
-instructions from [Kong's docker hub](https://hub.docker.com/_/kong/)
-```
-$ docker pull pantsel/konga
+The following instructions assume that you have a running Kong instance
+following the instructions from [Kong's docker
+hub](https://hub.docker.com/_/kong/)
+
+``` bash
+$ docker pull onematchfox/konga
 $ docker run -p 1337:1337 \
              --network {{kong-network}} \ // optional
              --name konga \
              -e "NODE_ENV=production" \ // or "development" | defaults to 'development'
              -e "TOKEN_SECRET={{somerandomstring}}" \
-             pantsel/konga
+             onematchfox/konga
 ```
 
 #### To use one of the supported databases
 
 1. ##### Prepare the database
 
-You can prepare the database using an ephemeral container that runs the prepare command.
+You can prepare the database using an ephemeral container that runs the prepare
+command.
 
 **Args**
 
@@ -190,11 +174,12 @@ You can prepare the database using an ephemeral container that runs the prepare 
 | -u       | full database connection url           | -       |
 
 ```
-$ docker run --rm pantsel/konga:latest -c prepare -a {{adapter}} -u {{connection-uri}}
+$ docker run --rm onematchfox/konga:latest -c prepare -a {{adapter}} -u {{connection-uri}}
 ```
 
 
 2. ##### Start Konga
+
 ```
 $ docker run -p 1337:1337 
              --network {{kong-network}} \ // optional
@@ -208,7 +193,7 @@ $ docker run -p 1337:1337
              -e "DB_PG_SCHEMA=my-schema"\ // Optionally define a schema when integrating with prostgres
              -e "NODE_ENV=production" \ // or 'development' | defaults to 'development'
              --name konga \
-             pantsel/konga
+             onematchfox/konga
              
              
  // Alternatively you can use the full connection string to connect to a database
@@ -219,65 +204,75 @@ $ docker run -p 1337:1337
               -e "DB_URI=full-connection-uri" \
               -e "NODE_ENV=production" \ // or 'development' | defaults to 'development'
               --name konga \
-              pantsel/konga
+              onematchfox/konga
 ```
 
 
 The GUI will be available at `http://{your server's public ip}:1337`
 
-
-[It is possible to seed default users on first install.](./docs/SEED_DEFAULT_DATA.md)
+[It is possible to seed default users on first
+install.](./docs/SEED_DEFAULT_DATA.md)
 
 You may also configure Konga to authenticate via [LDAP](./docs/LDAP.md).
 
 
 ## Upgrading
-In some cases a newer version of Konga may introduce changes in database schemas.
-The only thing you need to do is to start Konga in dev mode once so that the migrations will be applied.
-Then stop the app and run it again in production mode.
+
+In some cases a newer version of Konga may introduce changes in database
+schemas. The only thing you need to do is to start Konga in dev mode once so
+that the migrations will be applied. Then stop the app and run it again in
+production mode.
 
 if you're using docker, you can lift an ephemeral container, as stated before:
 ```
-$ docker run --rm pantsel/konga:latest -c prepare -a {{adapter}} -u {{connection-uri}}
+$ docker run --rm onematchfox/konga:latest -c prepare -a {{adapter}} -u {{connection-uri}}
 ```
 
 ## FAQ
 
 ##### 1. Getting blank page with `Uncaught ReferenceError: angular is not defined`
 
-In some cases when running `npm install`, the bower dependencies are not installed properly.
-You will need to cd into your project's root directory and install them manually by typing
+In some cases when running `npm install`, the bower dependencies are not
+installed properly. You will need to cd into your project's root directory and
+install them manually by typing
 ```
 $ npm run bower-deps
 ```
 
-##### 2. Can't add/edit some plugin properties.
-When a plugin property is an array, the input is handled by a chip component.
-You will need to press `enter` after every value you type in
-so that the component assigns it to an array index.
-See issue [#48](https://github.com/pantsel/konga/issues/48) for reference.
+##### 2. Can't add/edit some plugin properties
 
-##### 3. EACCES permission denied, mkdir '/kongadata/'.
-If you see this error while trying to run Konga, it means that konga has no write permissions to
-it's default data dir `/kongadata`.  You will just have to define the storage path yourself to 
-a directory Konga will have access permissions via the env var `STORAGE_PATH`.
+When a plugin property is an array, the input is handled by a chip component.
+You will need to press `enter` after every value you type in so that the
+component assigns it to an array index. See issue
+[#48](https://github.com/onematchfox/konga/issues/48) for reference.
+
+##### 3. EACCES permission denied, mkdir '/kongadata/'
+
+If you see this error while trying to run Konga, it means that konga has no
+write permissions to it's default data dir `/kongadata`.  You will just have to
+define the storage path yourself to a directory Konga will have access
+permissions via the env var `STORAGE_PATH`.
 
 ##### 4. The hook `grunt` is taking too long to load
-The default timeout for the sails hooks to load is 60000. In some cases, depending on
-the memory the host machine has available, startup tasks like code minification and uglyfication
-may take longer to complete. You can fix that by setting then env var `KONGA_HOOK_TIMEOUT` to something
-greater than 60000, like 120000.
+
+The default timeout for the sails hooks to load is 60000. In some cases,
+depending on the memory the host machine has available, startup tasks like code
+minification and uglyfication may take longer to complete. You can fix that by
+setting then env var `KONGA_HOOK_TIMEOUT` to something greater than 60000, like
+120000.
 
 
 ## More Kong related stuff
+
 - [**Kong Admin proxy**](https://github.com/pantsel/kong-admin-proxy)
 - [**Kong Middleman plugin**](https://github.com/pantsel/kong-middleman-plugin)
 
 ## Original Author
 
-Panagis Tselentis
+[Panagis Tselentis](https://github.com/pantsel)
 
 ## License
+
 ```
 The MIT License (MIT)
 =====================
