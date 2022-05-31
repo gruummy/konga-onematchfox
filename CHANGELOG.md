@@ -2,7 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.16.2](https://github.com/onematchfox/konga/releases/tag/0.16.0)
+## [0.16.3](https://github.com/onematchfox/konga/releases/tag/0.16.3)
+
+### Fixes
+- ensure migrations are/can-be run when `NODE_ENV=production` is set
+- set `allowNull: true` on columns in KongNode model
+- parse `KONGA_HOOK_TIMEOUT` as integer
+
+### Refactoring
+- Removed code related `netdata` - looks like the work was started but never
+  finished as it doesn't seem to be exposed anywhere.
+
+## [0.16.2](https://github.com/onematchfox/konga/releases/tag/0.16.2)
 
 ### Fixes
 - Use standard application configuration for migrations
@@ -10,7 +21,7 @@ All notable changes to this project will be documented in this file.
     `./bin/konga.js prepare`. The configuration will be loaded in the same
     manner as when running the application itself.
 
-## [0.16.1](https://github.com/onematchfox/konga/releases/tag/0.16.0)
+## [0.16.1](https://github.com/onematchfox/konga/releases/tag/0.16.1)
 
 ### Fixes
 - Workaround (special) character encoding issues for passwords in
