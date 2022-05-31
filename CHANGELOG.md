@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.16.1](https://github.com/onematchfox/konga/releases/tag/0.16.0)
+
+### Fixes
+- Workaround (special) character encoding issues for passwords in
+  `sails-postgresql`.
+
 ## [0.16.0](https://github.com/onematchfox/konga/releases/tag/0.16.0)
 
 ### Features
