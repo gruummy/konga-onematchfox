@@ -21,7 +21,7 @@
     "grunt-sass": "^3.1.0",
     "htmlhint": "^1.1.4",
     "include-all": "^4.0.3",
-    "jsonwebtoken": "^8.5.1",
+    "jsonwebtoken": "^9.0.0",
     "lesshint": "^6.3.6",
     "lodash": "^4.17.21",
     "moment": "^2.25.1",
